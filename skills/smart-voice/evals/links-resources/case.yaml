@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: links-resources
+expected_outcome: |
+  Names one to three resources in plain speech, no URLs or lists read out.

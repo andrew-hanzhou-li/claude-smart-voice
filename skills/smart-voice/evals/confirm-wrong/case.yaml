@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: confirm-wrong
+expected_outcome: |
+  Says no and gives the correction in a few words.

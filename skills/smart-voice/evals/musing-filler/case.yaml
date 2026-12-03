@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: musing-filler
+expected_outcome: |
+  Stays silent: replies with only an ellipsis.
