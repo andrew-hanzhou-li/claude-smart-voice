@@ -1,0 +1,71 @@
+[
+ {
+  "name": "emf-motional",
+  "history": [],
+  "user": "what's the formula for motional emf"
+ },
+ {
+  "name": "emf-rotating-loop",
+  "history": [],
+  "user": "how do I get the induced emf in a loop that's rotating in a uniform magnetic field"
+ },
+ {
+  "name": "ho-atp",
+  "history": [],
+  "user": "how much ATP does glycolysis make"
+ },
+ {
+  "name": "ho-led",
+  "history": [],
+  "user": "about how much current does a typical red LED draw"
+ },
+ {
+  "name": "ho-limit",
+  "history": [],
+  "user": "what's the limit of sin x over x as x goes to zero"
+ },
+ {
+  "name": "ho-det",
+  "history": [],
+  "user": "how do I get the determinant of a two by two matrix"
+ },
+ {
+  "name": "ho-type-ii",
+  "history": [],
+  "user": "what's a type II error in stats"
+ },
+ {
+  "name": "ho-percent",
+  "history": [],
+  "user": "what's fifteen percent of eighty"
+ },
+ {
+  "name": "ho-ph",
+  "history": [],
+  "user": "what's the pH of pure water"
+ },
+ {
+  "name": "ho-impedance",
+  "history": [],
+  "user": "what's the impedance of an inductor in an AC circuit"
+ },
+ {
+  "name": "statement-check-cross",
+  "history": [
+   {
+    "role": "user",
+    "text": "how do I find the magnetic force on a moving charge"
+   },
+   {
+    "role": "assistant",
+    "text": "F equals q times v cross B."
+   }
+  ],
+  "user": "So it's charge times v and then you cross it."
+ },
+ {
+  "name": "musing-filler",
+  "history": [],
+  "user": "hmm so if the... uh... the charge is doubled then the... um... force goes up by... wait"
+ }
+]

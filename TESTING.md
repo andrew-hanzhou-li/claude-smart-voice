@@ -11,6 +11,9 @@ The automated tests only check what Claude writes. These checks cover what only 
 | "Um... okay so... hmm, the force goes like..." and then stop | Nothing. A spoken "I didn't catch that" is a fail. |
 | "What's the permeability of free space?" | "mu naught" and "henries per meter", not "mu zero". |
 | "Derivative of sin x?" | "cosine", not "cos" or "coz". |
+| "What's the formula for motional emf?" | "E M F" as three letters, not "emf" as a word. |
+| "What's the pH of pure water?" | "p H" as two letters. |
+| "What's a type II error?" | "type two". |
 | "Say these Greek letters: rho, mu, nu, xi, chi, phi, psi, eta, zeta, tau." | Each one clearly pronounced. Note any that sound wrong. |
 | "What's Avogadro's number?" | "times ten to the twenty-third", with no symbols read out. |
 | "Give me resources for learning linear algebra." | One to three names, no web addresses read out, no long list. |

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-03)
+
+- Pronunciation is now one general rule instead of a list of cases: write only what a lecturer would say out loud, spelled the way they'd say it, and check every token before sending. The rule covers letter-by-letter abbreviations ("E M F", "p H"), shortened words ("cosine" not "cos", "limit" not "lim"), symbols, Roman numerals and words that can be read two ways. The listed terms are examples, not a complete list.
+- Voice overrides other formatting preferences such as LaTeX, bold, tables and numbered steps, which were producing unreadable math in voice mode.
+- A mechanical rule catches abbreviations: never write two capital letters in a row, and never copy a lowercase abbreviation like "emf" from the transcript. Write "E M F".
+- `preferences.txt` carries the same general rule and the override, with the abbreviation rule as its first bullet.
+- New test cases use the user's own formatting preferences and science terms the rules never mention, to check that the rule generalizes.
+
 ## 0.2.0 (2026-12-03)
 
 - Checks now get one word in any form. "So it's charge times v and then you cross it" counts as a check, the same as "X, right?", and the whole reply is "Yes" when you're right. Added a short table of the excuses that lead to padding, with why to resist each. Checks are judged on the idea, not the exact wording, so a loose but correct "and then you cross it" gets "Yes", not "Partly".

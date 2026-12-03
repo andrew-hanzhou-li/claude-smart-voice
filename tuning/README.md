@@ -6,6 +6,9 @@ This folder holds the multi-turn test cases and the grader used to tune the skil
 - `sys_baseline.txt`: the voice-mode system prompt every run starts from.
 - `grade.py`: checks each reply (word limits, "starts with Yes", silence for musing, and so on) and prints pass counts for each setup.
 
+- `cases_pronunciation.json` and `grade_pronunciation.py`: science questions that test spoken spelling. Most use terms the rules never mention (A T P, L E D, p H, "type II"), to check that the general rule carries over.
+- `sample_user_prefs.txt`: a stand-in for a user's own formatting preferences, including "write math in LaTeX". Real users have rules like these, and they fight the voice rules, so pronunciation tests should include them.
+
 ## Running a round
 
 1. Build one system prompt for each setup: `sys_baseline.txt` alone, `sys_baseline.txt` plus `preferences.txt`, and `sys_baseline.txt` plus the body of `SKILL.md`.
