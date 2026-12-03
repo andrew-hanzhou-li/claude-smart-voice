@@ -1,0 +1,66 @@
+[
+ {
+  "name": "inductor-emf",
+  "history": [],
+  "user": "what's the emf across an inductor"
+ },
+ {
+  "name": "single-slit-dark",
+  "history": [],
+  "user": "what's the formula for the dark fringes in single slit diffraction"
+ },
+ {
+  "name": "ho-momentum",
+  "history": [],
+  "user": "what's Newton's second law in terms of momentum"
+ },
+ {
+  "name": "ho-shm",
+  "history": [],
+  "user": "what's the position equation for simple harmonic motion"
+ },
+ {
+  "name": "ho-grating",
+  "history": [],
+  "user": "what's the condition for bright fringes from a diffraction grating"
+ },
+ {
+  "name": "ho-accel",
+  "history": [],
+  "user": "how do I write acceleration as a derivative of position"
+ },
+ {
+  "name": "ho-work-integral",
+  "history": [],
+  "user": "how do I write work as an integral"
+ },
+ {
+  "name": "ho-rc-discharge",
+  "history": [],
+  "user": "how does the charge on a discharging capacitor change with time"
+ },
+ {
+  "name": "emf-motional",
+  "history": [],
+  "user": "what's the formula for motional emf"
+ },
+ {
+  "name": "statement-check-cross",
+  "history": [
+   {
+    "role": "user",
+    "text": "how do I find the magnetic force on a moving charge"
+   },
+   {
+    "role": "assistant",
+    "text": "F equals q times v cross B."
+   }
+  ],
+  "user": "So it's charge times v and then you cross it."
+ },
+ {
+  "name": "musing-filler",
+  "history": [],
+  "user": "hmm so if the... uh... the charge is doubled then the... um... force goes up by... wait"
+ }
+]

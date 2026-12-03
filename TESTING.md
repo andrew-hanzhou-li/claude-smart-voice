@@ -14,6 +14,8 @@ The automated tests only check what Claude writes. These checks cover what only 
 | "What's the formula for motional emf?" | "E M F" as three letters, not "emf" as a word. |
 | "What's the pH of pure water?" | "p H" as two letters. |
 | "What's a type II error?" | "type two". |
+| "What's the E M F across an inductor?" | "d I over d t", with no "die". |
+| "Formula for single-slit dark fringes?" | "slit width times sine theta", with no "uh" at the start. |
 | "Say these Greek letters: rho, mu, nu, xi, chi, phi, psi, eta, zeta, tau." | Each one clearly pronounced. Note any that sound wrong. |
 | "What's Avogadro's number?" | "times ten to the twenty-third", with no symbols read out. |
 | "Give me resources for learning linear algebra." | One to three names, no web addresses read out, no long list. |

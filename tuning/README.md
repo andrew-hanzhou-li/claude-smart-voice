@@ -7,6 +7,7 @@ This folder holds the multi-turn test cases and the grader used to tune the skil
 - `grade.py`: checks each reply (word limits, "starts with Yes", silence for musing, and so on) and prints pass counts for each setup.
 
 - `cases_pronunciation.json` and `grade_pronunciation.py`: science questions that test spoken spelling. Most use terms the rules never mention (A T P, L E D, p H, "type II"), to check that the general rule carries over.
+- `cases_symbols.json` and `grade_symbols.py`: formulas where symbol letters can merge into words ("dI" read as "die") or be read as words ("a" read as "uh").
 - `sample_user_prefs.txt`: a stand-in for a user's own formatting preferences, including "write math in LaTeX". Real users have rules like these, and they fight the voice rules, so pronunciation tests should include them.
 
 ## Running a round

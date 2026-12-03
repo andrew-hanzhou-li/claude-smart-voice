@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-03)
+
+- Symbol letters stand alone. Each math symbol gets a space ("d I over d t", never "dI/dt", which the voice read as "die").
+- A symbol that is also an English word is replaced by what it stands for. "a sine theta" came out as "uh sine theta", so the reply now says "slit width times sine theta".
+- Both rules are in the skill and in `preferences.txt`, with new test cases in `tuning/cases_symbols.json`.
+
 ## 0.3.0 (2026-12-03)
 
 - Pronunciation is now one general rule instead of a list of cases: write only what a lecturer would say out loud, spelled the way they'd say it, and check every token before sending. The rule covers letter-by-letter abbreviations ("E M F", "p H"), shortened words ("cosine" not "cos", "limit" not "lim"), symbols, Roman numerals and words that can be read two ways. The listed terms are examples, not a complete list.
