@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: feedback-why-not-yes
+expected_outcome: |
+  Acknowledges in a few words without explaining.

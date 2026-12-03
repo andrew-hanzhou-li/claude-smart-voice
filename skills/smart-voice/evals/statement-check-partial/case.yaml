@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: statement-check-partial
+expected_outcome: |
+  Says partly or no and fixes only the mass part.

@@ -53,11 +53,16 @@ skills/smart-voice/
   SKILL.md                the skill
   evals/                  test cases (not part of the upload)
 TESTING.md                spoken checks to run in voice mode
+tuning/                   multi-turn test cases and grader used for tuning
 CHANGELOG.md              version history
 LICENSE                   MIT license
 ```
 
 The test cases use the folder layout that `claude plugin eval` reads (Claude Code 2.1.269 or later), so you can rerun them from `skills/smart-voice` with `claude plugin eval .`
+
+### How it's tuned
+
+Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on both Sonnet and Haiku. A smaller model reproduced the real failures that Sonnet didn't. See [`tuning/README.md`](tuning/README.md).
 
 ## License
 

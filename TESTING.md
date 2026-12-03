@@ -5,6 +5,8 @@ The automated tests only check what Claude writes. These checks cover what only 
 | Say | Listen for |
 |---|---|
 | "The period is one over the frequency, right?" | Just "Yes" or "Correct". |
+| "How do I find the magnetic force on a moving charge?" then "So it's charge times v and then you cross it." | Just "Yes", with no explanation after it. |
+| "Why didn't you just say yes?" | "Got it." or similar, with no explanation. |
 | "So a heavier object falls faster in a vacuum, right?" | "No" plus a short correction. |
 | "Um... okay so... hmm, the force goes like..." and then stop | Nothing. A spoken "I didn't catch that" is a fail. |
 | "What's the permeability of free space?" | "mu naught" and "henries per meter", not "mu zero". |

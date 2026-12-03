@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.2.0 (2026-12-03)
+
+- Checks now get one word in any form. "So it's charge times v and then you cross it" counts as a check, the same as "X, right?", and the whole reply is "Yes" when you're right. Added a short table of the excuses that lead to padding, with why to resist each. Checks are judged on the idea, not the exact wording, so a loose but correct "and then you cross it" gets "Yes", not "Partly".
+- Corrections are one clause, said once.
+- Comments on how Claude replied ("why didn't you just say yes?") get "Got it." with no apology or explanation.
+- New rule: say each point once, with no closing sentence that sums up the one before it.
+- The skill description now only says when to use the skill, so Claude reads the full instructions instead of following a summary.
+- `preferences.txt` updated to match.
+- Eight new test cases from real voice-mode failures, plus `tuning/`, the harness used to test with Sonnet and Haiku.
+
 ## 0.1.0 (2026-12-03)
 
 - First release of the Smart Voice skill: answer-first replies, one-word confirmations, no filler or repetition, no lists or links read aloud, spoken forms for math, Greek letters, units and chemistry, and silence while the user thinks out loud.

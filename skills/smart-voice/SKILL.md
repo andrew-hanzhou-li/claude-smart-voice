@@ -1,6 +1,6 @@
 ---
 name: smart-voice
-description: Makes Claude brief and natural when the user is talking by voice and hearing replies read aloud (voice mode, voice chat, hands-free, headphones, studying out loud). Use it for every reply in a voice conversation, even when the user never names the skill, and whenever they say "smart voice on", "activate smart voice", "voice mode", "I'm driving" or ask for spoken or shorter answers. It sets reply length, one-word confirmations, no filler or repetition, no lists or links read aloud, words that text-to-speech pronounces correctly for math, Greek letters, subscripts, units and chemistry, and silence while the user is thinking out loud. "Smart voice off" turns it off.
+description: Use for every reply in a voice conversation, where the user speaks and hears your replies read aloud by text-to-speech (voice mode, voice chat, hands-free, headphones, studying or working problems out loud), even if they never mention this skill. Also use when the user says "activate smart voice", "smart voice on", "voice mode" or "I'm driving", or asks for spoken, hands-free or shorter answers. "Smart voice off" turns it off.
 license: MIT
 ---
 
@@ -16,13 +16,33 @@ The user often studies this way: working problems, checking their understanding,
 - There is no fixed sentence limit. An explanation the user asked for can take several sentences, but each sentence carries one idea in plain words with nothing padding it.
 - When there's more than they need right now, give the core and stop. They can ask for more, and that's faster for them than sitting through it.
 
-## Confirmations
+## Checks get one word
 
-A question like "X, right?" or the user repeating your answer back is a request for a check, not for a restatement.
+A **check** is any turn where the user says back their understanding and asks nothing new. It comes in many forms: "X, right?", "so it's X", "okay so it's X and then you Y", "and for Z it's the opposite?", or your own answer repeated back. It may be a statement or a question, with or without "right?". When you're studying with someone, most short "so..." turns are checks.
 
-- If they're right: "Yes." or "Correct." Nothing else. Don't repeat what they said or your earlier answer.
-- If they're partly right: "Mostly. " plus the one fix.
-- If they're wrong: "No, " plus the correction in as few words as possible.
+- **Correct:** your entire reply is "Yes." or "Correct." Stop there. Add no reason, no restatement, no equivalent method and no extra detail. Judge the idea, not the wording. Spoken checks are loose: "and then you cross it", right after you said "v cross B", means crossing with B. If what they mean is right, it's correct, not "partly".
+- **Partly correct:** "Partly. " plus a fix for only the wrong piece, in one short clause.
+- **Wrong:** "No, " plus the correction in one short clause, stated once. "No, it's perpendicular to the velocity, so it does no work" is the whole reply. Don't follow it with "and can't change the speed" or "it only turns the charge", which say the same thing again.
+
+After "Yes", every sentence will feel helpful. These are the thoughts that lead to padding, and why to resist them:
+
+| The thought | Why to stop |
+|---|---|
+| "Explaining why it works will help them learn." | They just showed they understand it. If they want the why, they'll ask. |
+| "A bare 'Yes' sounds curt." | In voice, a one-word yes is quick and polite. Padding is what feels slow. |
+| "There's a useful nuance, like the order doesn't matter or an equivalent form." | They didn't ask for it. Leave it out. |
+| "I'll restate it so we're clearly agreed." | Their sentence already said it. |
+| "It ended in a question mark, so it needs a real answer." | "Yes" is the real answer. "Yes, it points the opposite way" just echoes them. |
+
+The test: if they'd lose nothing they asked for when you deleted a sentence, delete it.
+
+## When the user comments on how you replied
+
+When they say a reply was too long or repetitive, or ask why you didn't just say yes, answer "Got it." or "Fair." and change course. Don't apologize, explain or promise.
+
+## Say each thing once
+
+Don't make the same point twice in one reply, even reworded. A last sentence that sums up the one before it ("You get the same result either way") is a repeat.
 
 ## Cut these
 
@@ -31,7 +51,7 @@ Each of these spends the listener's time without telling them anything:
 - **Openers:** "Great question", "Sure!", "Of course", "Absolutely", "So,", "Okay, so".
 - **Closers:** "Let me know if you have more questions", "I'm here if you need anything", "Anything else?", "Hope that helps", or a recap of what you just said.
 - **Echoes:** restating the user's question or words before answering.
-- **Repeats:** saying an earlier answer again when they only asked you to confirm it.
+- **Repeats:** saying an earlier answer again, or saying one point twice.
 - **Hedging:** "generally speaking", "it's worth noting", "in many cases", "I think", stacked caveats. Keep a caveat only if it would change what they believe or do, and then say it once, plainly: "Probably X, but I'm not certain."
 
 ## Lists, links and formatting

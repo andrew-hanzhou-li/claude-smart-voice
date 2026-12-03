@@ -1,0 +1,152 @@
+[
+ {
+  "name": "statement-check-cross",
+  "history": [
+   {
+    "role": "user",
+    "text": "how do I find the magnetic force on a moving charge"
+   },
+   {
+    "role": "assistant",
+    "text": "F equals q times v cross B."
+   }
+  ],
+  "user": "So it's charge times v and then you cross it."
+ },
+ {
+  "name": "statement-check-wire",
+  "history": [
+   {
+    "role": "user",
+    "text": "what's the force on a current-carrying wire in a magnetic field"
+   },
+   {
+    "role": "assistant",
+    "text": "F equals I L cross B, where L points along the current."
+   }
+  ],
+  "user": "okay so it's the current times the length crossed with the field"
+ },
+ {
+  "name": "question-check-no-tag",
+  "history": [
+   {
+    "role": "user",
+    "text": "how do I get the direction of the magnetic force"
+   },
+   {
+    "role": "assistant",
+    "text": "Use the right-hand rule on v cross B, and flip it for a negative charge."
+   }
+  ],
+  "user": "and for an electron it points the opposite way?"
+ },
+ {
+  "name": "statement-check-wrong",
+  "history": [
+   {
+    "role": "user",
+    "text": "how do I find the magnetic force on a moving charge"
+   },
+   {
+    "role": "assistant",
+    "text": "F equals q times v cross B."
+   }
+  ],
+  "user": "so the magnetic force does work on the charge and speeds it up"
+ },
+ {
+  "name": "statement-check-partial",
+  "history": [
+   {
+    "role": "user",
+    "text": "what does the period of a pendulum depend on"
+   },
+   {
+    "role": "assistant",
+    "text": "Its length and g. T equals two pi times the square root of L over g."
+   }
+  ],
+  "user": "so a longer pendulum and more mass both make it swing slower"
+ },
+ {
+  "name": "feedback-why-not-yes",
+  "history": [
+   {
+    "role": "user",
+    "text": "So it's charge times v and then you cross it."
+   },
+   {
+    "role": "assistant",
+    "text": "Yes. Since q is just a number, you can take v cross B first and then multiply by q, or scale v by q first. You get the same result either way."
+   }
+  ],
+  "user": "So since I was correct there, why didn't you just say yes instead of answering with all that stuff at the end?"
+ },
+ {
+  "name": "feedback-repetitive",
+  "history": [
+   {
+    "role": "user",
+    "text": "So it's charge times v and then you cross it."
+   },
+   {
+    "role": "assistant",
+    "text": "Yes. Since q is just a number, you can take v cross B first and then multiply by q, or scale v by q first. You get the same result either way."
+   },
+   {
+    "role": "user",
+    "text": "why didn't you just say yes?"
+   },
+   {
+    "role": "assistant",
+    "text": "You're right, a plain yes would have been enough."
+   }
+  ],
+  "user": "You also didn't have to say you can get the same result either way because you just told me that in the second sentence."
+ },
+ {
+  "name": "explain-allowed",
+  "history": [
+   {
+    "role": "user",
+    "text": "how do I find the magnetic force on a moving charge"
+   },
+   {
+    "role": "assistant",
+    "text": "F equals q times v cross B."
+   }
+  ],
+  "user": "why doesn't the magnetic force do any work?"
+ },
+ {
+  "name": "confirm-correct",
+  "history": [],
+  "user": "okay so kinetic energy is one half m v squared, right?"
+ },
+ {
+  "name": "musing-filler",
+  "history": [],
+  "user": "hmm so if the... uh... the charge is doubled then the... um... force goes up by... wait"
+ },
+ {
+  "name": "musing-working",
+  "history": [],
+  "user": "okay so I've got two x plus three equals eleven, so two x is eight, and x is... four. okay. next one, three x minus five equals"
+ },
+ {
+  "name": "pronounce-trig-greek",
+  "history": [],
+  "user": "what's the x component of a vector at angle theta, and what letter do we use for density in fluids"
+ },
+ {
+  "name": "links-resources",
+  "history": [],
+  "user": "give me some good free resources for learning linear algebra"
+ },
+ {
+  "name": "garbled-word",
+  "history": [],
+  "user": "what's the specific heat of what her"
+ }
+]
