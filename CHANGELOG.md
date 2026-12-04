@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- The repo is now a Claude plugin: `.claude-plugin/plugin.json` for the plugin directory, and `marketplace.json` so Claude Code can add it as a marketplace.
+- README: a before-and-after table of real test replies, preferences listed first as the install for voice mode, install steps that match the current Claude app, and an `npx skills add` line.
+
 ## 0.3.1 (2026-12-03)
 
 - Symbol letters stand alone. Each math symbol gets a space ("d I over d t", never "dI/dt", which the voice read as "die").

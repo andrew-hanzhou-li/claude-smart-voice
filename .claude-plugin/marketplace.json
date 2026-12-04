@@ -1,0 +1,13 @@
+{
+  "name": "smart-voice",
+  "owner": {
+    "name": "andrew-hanzhou-li"
+  },
+  "plugins": [
+    {
+      "name": "smart-voice",
+      "source": "./",
+      "description": "Makes Claude's voice mode brief and easy to listen to."
+    }
+  ]
+}

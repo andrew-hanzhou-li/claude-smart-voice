@@ -1,0 +1,13 @@
+{
+  "name": "smart-voice",
+  "version": "0.3.1",
+  "description": "Makes Claude's voice mode brief and easy to listen to: one-word confirmations, no filler, correct pronunciation of math and science terms, and silence while you think out loud.",
+  "author": {
+    "name": "andrew-hanzhou-li",
+    "url": "https://github.com/andrew-hanzhou-li"
+  },
+  "homepage": "https://github.com/andrew-hanzhou-li/claude-smart-voice",
+  "repository": "https://github.com/andrew-hanzhou-li/claude-smart-voice",
+  "license": "MIT",
+  "keywords": ["voice", "voice-mode", "text-to-speech", "studying", "accessibility"]
+}

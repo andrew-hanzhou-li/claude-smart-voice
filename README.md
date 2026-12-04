@@ -2,6 +2,21 @@
 
 A Claude skill that makes voice conversations faster to listen to. It was built for studying out loud and works for everyday chat too.
 
+<!-- DEMO: put the before-and-after clip here once it's recorded (see launch/demo-script.md). -->
+
+## Before and after
+
+These are real replies from testing, without the skill and then with it.
+
+| You say | Without Smart Voice | With Smart Voice |
+|---|---|---|
+| "So it's charge times v and then you cross it." | "Yes, that's right. Force equals charge times v cross B." | "Yes." |
+| "What's the formula for single-slit dark fringes?" | "a sine theta equals m lambda", where the voice reads "a" as "uh" | "Slit width times sine theta equals m times lambda, where m is plus or minus one, two, three, and so on." |
+| "What's the formula for motional emf?" | "Motional emf equals B times ell times v", where "emf" is read as one word | "Motional E M F equals B times length times v." |
+| "hmm so if the charge is doubled then the... um..." | "Take your time. Doubling the charge doubles the force." | (silence) |
+
+## What it does
+
 Reading is fast and listening is slow, so every extra spoken word costs you time. Smart Voice makes Claude:
 
 - **Answer first, with few words per idea.** There's no hard sentence limit, just no padding.
@@ -17,20 +32,28 @@ Reading is fast and listening is slow, so every extra spoken word costs you time
 
 There are two ways to use it in the Claude app. Pick the one that suits you.
 
-### Option A: always on (recommended for personal use)
+### Option A: preferences (recommended for voice mode)
 
-Copy the text of [`preferences.txt`](preferences.txt) into your personal preferences in the Claude app's settings. Claude reads preferences in every conversation, so the rules always apply, with no skill loading step and no extra delay.
+1. Copy the text of [`preferences.txt`](preferences.txt).
+2. In the Claude app, open Settings, then **Your Claude**, and paste it at the end of the **Instructions** box. Keep anything that's already there.
+3. Click **Save changes**, then start a new voice call.
+
+Claude reads these instructions in every conversation, so the rules always apply. Use this route for voice mode: a skill only loads when Claude decides it fits, and it isn't clear that voice calls load skills at all.
 
 ### Option B: as a skill
 
-1. Zip the [`skills/smart-voice`](skills/smart-voice) folder, so the zip contains `smart-voice/SKILL.md`.
-2. In the Claude app, open Settings, go to Capabilities, and upload it under Skills. If you don't see Skills, turn on code execution first.
+1. Download `smart-voice.skill` from the [latest release](https://github.com/andrew-hanzhou-li/claude-smart-voice/releases/latest).
+2. In the Claude app, open **Plugins** in the sidebar, click **Add**, and upload the file. Skills need "Create and edit files" turned on under Settings, Capabilities.
 
-Claude loads a skill when it decides the skill fits the conversation. The skill's description tells it to load in every voice conversation, and you can also say "activate smart voice" or "smart voice on" to load it, or "smart voice off" to stop it.
+The skill loads in voice conversations, and when you say "activate smart voice" or "smart voice on". Say "smart voice off" to stop it. Options A and B work fine together.
 
-### Claude Code
+### Claude Code and other agents
 
-Copy `skills/smart-voice` into `~/.claude/skills/`.
+```
+npx skills add andrew-hanzhou-li/claude-smart-voice
+```
+
+Or copy `skills/smart-voice` into `~/.claude/skills/`.
 
 ## Turning it on and off
 
@@ -48,6 +71,7 @@ Copy `skills/smart-voice` into `~/.claude/skills/`.
 ## Repository layout
 
 ```
+.claude-plugin/           plugin manifest, so the repo installs as a Claude plugin
 preferences.txt           always-on version for the app's personal preferences
 skills/smart-voice/
   SKILL.md                the skill
@@ -57,6 +81,8 @@ tuning/                   multi-turn test cases and grader used for tuning
 CHANGELOG.md              version history
 LICENSE                   MIT license
 ```
+
+The plugin itself is only `SKILL.md`: instructions for Claude. It runs no code and sends no data anywhere. The Python files in `tuning/` are grading scripts for development, and nothing in the plugin calls them.
 
 The test cases use the folder layout that `claude plugin eval` reads (Claude Code 2.1.269 or later), so you can rerun them from `skills/smart-voice` with `claude plugin eval .`
 
