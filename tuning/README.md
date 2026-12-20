@@ -13,6 +13,7 @@ This folder holds the multi-turn test cases and the grader used to tune the skil
 - `cases_tasks.json` and `grade_tasks.py`: 40 cases for everyday voice tasks, such as steps one at a time, quizzes, tool results (search, email, calendar) and confirming before acting, screen content, numbers by ear, spelling, driving and replies in other languages. Cases with `tool_result` hold the output of a tool Claude already ran, and cases with `silent` expect "…". Each case can set word or character limits, a `must` pattern, a `ban` list and a `lang`.
 - `cases_lang.json`: 15 more cases in Spanish, Chinese and Hindi (a check, a wrong claim, musing, a formula and a fact in each language). Grade them with `python grade_tasks.py runs -cases cases_lang.json,cases_tasks.json -v`.
 - `tts_roundtrip.py` and `requirements-tts.txt`: reads replies aloud with a Windows voice, transcribes them with Whisper, and lists the words that came back different. It approximates the app's voice, so treat a flagged word as something to listen for. It skips "…" and replies in Hindi or Chinese.
+- `voice-canary/`: a test skill and a test preferences line that show whether voice calls load skills and apply personal preferences. The steps are in `TESTING.md`.
 - `sample_user_prefs.txt`: a stand-in for a user's own formatting preferences, including "write math in LaTeX". Real users have rules like these, and they fight the voice rules, so pronunciation tests should include them.
 
 ## Running a round

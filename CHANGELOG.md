@@ -14,6 +14,7 @@
 - `docs/index.html`: a page that loads any version or language and copies it with one button, then shows the last line to check. It works once GitHub Pages is turned on.
 - Issue forms for "The voice said something wrong" and "Claude replied the wrong way".
 - `tuning/cases_tasks.json`, `tuning/cases_lang.json` and `tuning/grade_tasks.py`: 55 cases for steps, quizzes, tool results, screen content, numbers, spelling, driving and replies in other languages.
+- `tuning/voice-canary/`: a test skill ("Pineapple") and a test preferences line ("kiwi") that show whether voice calls load skills and apply personal preferences. The steps are in TESTING.md.
 - `tuning/tts_roundtrip.py`: reads replies aloud with a Windows voice, transcribes them with Whisper and lists the words that came back different.
 - README: Fable isn't in voice mode, and voice mode uses the fastest version of each model.
 

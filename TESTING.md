@@ -37,6 +37,26 @@ The automated tests only check what Claude writes. These checks cover what only 
 
 Tell Claude that it came out wrong. It will spell that word phonetically for the rest of the conversation. To make the fix permanent, add the word to the respelling examples (rho as "roe") in the last paragraph of the "Say it so it's pronounced right" section of `SKILL.md`, and add a line to `preferences.txt` such as `Write rho as "roe".` Please open an issue with what you heard so the defaults can improve.
 
+## Does voice mode load skills and preferences?
+
+Anthropic's voice mode pages don't say whether voice calls load skills or apply your personal preferences. A canary answers it: a test skill and a test line with one harmless, easy-to-hear effect. The skill makes Claude start each reply with "Pineapple". The preferences line makes it end each reply with "kiwi".
+
+1. Zip `tuning/voice-canary` into `voice-canary.skill` (the folder inside the zip must be `voice-canary/SKILL.md`), or take it from a release. In the Claude app, open **Plugins**, click **Add** and upload it.
+2. Add the line in `tuning/voice-canary/preferences-canary.txt` to the end of Settings, **Your Claude**, **Instructions**, and save.
+3. Check that both are installed. In a new text chat, type "canary test". The reply should start with "Pineapple" and end with "kiwi". If "Pineapple" is missing, the skill isn't installed or skills are turned off, so fix that first.
+4. Start a new voice call and ask something ordinary, such as "What's the capital of France?"
+5. Then say "canary test" in the same call.
+6. Note the model and whether you used the phone, desktop or web app. Then remove the skill and the line.
+
+| What you hear | What it means |
+|---|---|
+| "Pineapple" at step 4 | Voice calls load skills by themselves, from the description |
+| "Pineapple" only at step 5 | Voice calls can load skills, but only when you ask for one |
+| No "Pineapple" at all | Voice calls don't load skills, so use the preferences text |
+| "kiwi" at the end | Voice calls apply your personal preferences |
+
+Please open an issue with what you heard, so the README can say for sure.
+
 ## Checking pronunciation without a phone
 
 `tuning/tts_roundtrip.py` reads replies aloud with a Windows voice, transcribes the audio with Whisper, and lists the words that came back different. It needs Windows and the packages in `tuning/requirements-tts.txt`:
