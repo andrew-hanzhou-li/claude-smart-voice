@@ -36,6 +36,7 @@ There are two ways to use it in the Claude app. Pick the one that suits you.
 1. Copy the text of [`preferences.txt`](preferences.txt).
 2. In the Claude app, open Settings, then **Your Claude**, and paste it at the end of the **Instructions** box. Keep anything that's already there.
 3. Click **Save changes**, then start a new voice call.
+4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved.
 
 Claude reads these instructions in every conversation, so the rules always apply. Use this route for voice mode: a skill only loads when Claude decides it fits, and it isn't clear that voice calls load skills at all.
 
