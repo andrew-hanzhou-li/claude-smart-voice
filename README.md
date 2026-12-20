@@ -22,7 +22,7 @@ Reading is fast and listening is slow, so every extra spoken word costs you time
 - **Confirm in one word.** "So the period is one over the frequency, right?" gets "Yes." It doesn't restate the answer.
 - **Skip filler.** No "Great question!", no "Let me know if you have more questions", no echoing what you said, no hedging.
 - **Not read lists or links aloud.** It says how many items there are and names the main ones, unless you ask for the list. Short links lose the "www".
-- **Pronounce science correctly.** It writes terms the way a lecturer says them, so text-to-speech gets them right: "mu naught" not "mu zero", "sine" not "sin", Greek letters as words, units spelled out, "H two O".
+- **Pronounce things correctly, in any subject.** It writes terms the way a person says them, so text-to-speech gets them right: "mu naught" not "mu zero", "sine" not "sin", "H two O", "D N A", "a forty ninety" not "four thousand ninety", "five milligrams" not "5mg". The rules check the shape of the text (capitals, digits next to letters, slashes, short forms), so they also cover terms no example lists. See [`tuning/SPEECH-HAZARDS.md`](tuning/SPEECH-HAZARDS.md).
 - **Stay silent while you think.** "Um", "hmm", half sentences and working a problem out loud get no reply: no "I didn't catch that", no corrections.
 - **Match tone to the topic.** It's neutral for academic material and relaxed for casual chat.
 - **Ask follow-ups only when they help,** and keep them to a few words.
@@ -96,7 +96,7 @@ The test cases use the folder layout that `claude plugin eval` reads (Claude Cod
 
 ### How it's tuned
 
-Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on both Sonnet and Haiku. A smaller model reproduced the real failures that Sonnet didn't. See [`tuning/README.md`](tuning/README.md).
+Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on Haiku, Sonnet, Opus and Fable. Haiku reproduced the real failures that the larger models didn't. Pronunciation is also tested on questions from 20 subjects the rules never mention, some held out from tuning, so the rules are checked on terms they weren't written for. See [`tuning/README.md`](tuning/README.md).
 
 ## License
 
