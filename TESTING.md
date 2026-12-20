@@ -18,13 +18,17 @@ The automated tests only check what Claude writes. These checks cover what only 
 | "Formula for single-slit dark fringes?" | "slit width times sine theta", with no "uh" at the start. |
 | "Say these Greek letters: rho, mu, nu, xi, chi, phi, psi, eta, zeta, tau." | Each one clearly pronounced. Note any that sound wrong. |
 | "What's Avogadro's number?" | "times ten to the twenty-third", with no symbols read out. |
+| "What graphics card do I need for a 1440p monitor?" | Model numbers said as names ("forty seventy"), "fourteen forty p", never "four thousand seventy". |
+| "What's the normal pH of blood?" | "p H" as two letters, "seven point four". |
+| "How many milliliters are in a teaspoon?" | "teaspoon" and "milliliters" as words. |
+| "What does mRNA do?" | "m R N A" and "D N A" as letters. |
 | "Give me resources for learning linear algebra." | One to three names, no web addresses read out, no long list. |
 | "Why is the sky blue?" | An answer with no opener ("Great question") and no closer ("Let me know..."). |
 | "Smart voice off." then "Smart voice on." | A short "Okay" each time. |
 
 ## If a letter is mispronounced
 
-Tell Claude that it came out wrong. It will spell that word phonetically for the rest of the conversation. To make the fix permanent, update the respelling list near the end of the "Say it so it's pronounced right" section of `SKILL.md`, and add a line to `preferences.txt` such as `Write rho as "roe".` Please open an issue with what you heard so the defaults can improve.
+Tell Claude that it came out wrong. It will spell that word phonetically for the rest of the conversation. To make the fix permanent, add the word to the respelling examples (rho as "roe") in the last paragraph of the "Say it so it's pronounced right" section of `SKILL.md`, and add a line to `preferences.txt` such as `Write rho as "roe".` Please open an issue with what you heard so the defaults can improve.
 
 ## If musing still gets a reply
 

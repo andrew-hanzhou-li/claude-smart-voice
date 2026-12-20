@@ -1,7 +1,17 @@
 # Changelog
 
-## Unreleased
+## 0.4.0 (2026-12-20)
 
+- Pronunciation rules now work by the shape of the text instead of lists of terms, so they cover any subject: no two capitals in a row, no digit touching a letter, no digit next to a slash, colon or dash, shortened words in full, numbers that are names said like names ("a forty ninety", "Route sixty-six"), and symbol letters that stand alone. Before sending, Claude reads the reply the way the voice will, one character at a time. The long lists of Greek letters, functions, units and number forms are gone, and the skill is shorter.
+- Corrections: "No, " plus one clause of about ten words. The example is now "No, without air resistance everything falls at the same rate", with no second clause that repeats it.
+- A loose but correct check, including one that leaves out an obvious step, gets "Yes" instead of "Partly".
+- A check that leaves out a word only one thing could fill also gets "Yes". Right after "F equals q times v cross B", "then you cross it" can only mean crossing with B, so it is correct, not "Partly". Haiku used to answer "Partly" here.
+- Working a problem aloud gets no reply, even when the user says a right answer and moves on. Haiku used to answer "Correct."
+- A variable that is also a word ("a", "A") is named by what it stands for every time ("the amplitude"), not "the letter a" or "capital A".
+- The skill's examples no longer copy the test cases word for word, so the tests measure whether the rules carry over.
+- `tuning/cases_speakable.json` and `tuning/grade_speakable.py`: 57 questions from 20 subjects outside math and physics (chemistry, medicine, code, finance, music, cooking, games, law and more), graded by the shape of the reply, with development, held-out and hard splits.
+- `tuning/SPEECH-HAZARDS.md`: what text-to-speech misreads, grouped by text shape, with examples from many subjects.
+- `preferences.txt` updated to match.
 - The repo is now a Claude plugin: `.claude-plugin/plugin.json` for the plugin directory, and `marketplace.json` so Claude Code can add it as a marketplace.
 - README: a before-and-after table of real test replies, preferences listed first as the install for voice mode, install steps that match the current Claude app, and an `npx skills add` line.
 
