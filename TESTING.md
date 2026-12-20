@@ -28,7 +28,7 @@ The automated tests only check what Claude writes. These checks cover what only 
 
 ## If a letter is mispronounced
 
-Tell Claude that it came out wrong. It will spell that word phonetically for the rest of the conversation. To make the fix permanent, update the respelling list near the end of the "Say it so it's pronounced right" section of `SKILL.md`, and add a line to `preferences.txt` such as `Write rho as "roe".` Please open an issue with what you heard so the defaults can improve.
+Tell Claude that it came out wrong. It will spell that word phonetically for the rest of the conversation. To make the fix permanent, add the word to the respelling examples (rho as "roe") in the last paragraph of the "Say it so it's pronounced right" section of `SKILL.md`, and add a line to `preferences.txt` such as `Write rho as "roe".` Please open an issue with what you heard so the defaults can improve.
 
 ## If musing still gets a reply
 

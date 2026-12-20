@@ -108,7 +108,7 @@ A list can't cover every term, and the model will phrase things in ways nobody p
 
 1. Principle: write the exact words a person would say out loud, spelled the way they'd say them.
 2. Read-aloud check: before sending, read the reply the way the voice will, one character at a time, knowing nothing about the subject.
-3. Shape rules: a few rules about the shape of the text (groups 1 to 8 above), which apply to any term in any subject.
+3. Shape rules: a few rules about the shape of the text (groups 1 to 9 above), which apply to any term in any subject.
 4. Escape hatch: when unsure how something is said, use the full name or rephrase around it.
 5. Feedback loop: when the user says a word came out wrong, respell it for the rest of the conversation.
 
