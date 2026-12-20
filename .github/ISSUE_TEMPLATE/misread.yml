@@ -1,0 +1,71 @@
+name: The voice said something wrong
+description: Claude wrote a word, number or symbol, and the voice read it the wrong way.
+title: "Misread: "
+labels: ["misread"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Each report becomes a test case, so the rules get checked against it from then on.
+        Please don't paste anything private, such as names, email addresses or codes from your own account.
+  - type: textarea
+    id: wrote
+    attributes:
+      label: What Claude wrote
+      description: Copy the reply from the chat transcript after the voice call. The exact characters matter.
+      placeholder: "The resistor should be 4.7kΩ."
+    validations:
+      required: true
+  - type: textarea
+    id: heard
+    attributes:
+      label: What you heard
+      description: Write it the way it sounded.
+      placeholder: "four point seven k omega"
+    validations:
+      required: true
+  - type: input
+    id: should
+    attributes:
+      label: How it should sound
+      placeholder: "four point seven kilohms"
+  - type: textarea
+    id: asked
+    attributes:
+      label: What you said before it
+      description: Your question, as the transcript shows it. This lets us rebuild the conversation as a test.
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed Smart Voice
+      options:
+        - Pasted preferences.txt into Instructions
+        - Uploaded the skill
+        - Both
+        - Not installed (plain Claude)
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      options:
+        - Haiku
+        - Sonnet
+        - Opus
+        - Not sure
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Where you used voice mode
+      options:
+        - iPhone or iPad
+        - Android
+        - Web
+        - Desktop app
+        - Apple Watch
+  - type: input
+    id: language
+    attributes:
+      label: Voice language and voice name
+      placeholder: "English, Buttery"

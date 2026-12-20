@@ -1,0 +1,47 @@
+name: Claude replied the wrong way
+description: The reply was too long, repeated itself, interrupted you, read out a list, or broke another Smart Voice rule.
+title: "Reply: "
+labels: ["reply"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Each report becomes a test case.
+        Please don't paste anything private, such as names, email addresses or codes from your own account.
+  - type: textarea
+    id: conversation
+    attributes:
+      label: The conversation
+      description: Your turns and Claude's replies, copied from the transcript. Include the turn or two before the problem.
+      placeholder: |
+        You: so it's charge times v and then you cross it
+        Claude: Partly. You cross v with B, then multiply by the charge.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What Claude should have said
+      placeholder: "Yes."
+    validations:
+      required: true
+  - type: dropdown
+    id: install
+    attributes:
+      label: How you installed Smart Voice
+      options:
+        - Pasted preferences.txt into Instructions
+        - Uploaded the skill
+        - Both
+        - Not installed (plain Claude)
+    validations:
+      required: true
+  - type: dropdown
+    id: model
+    attributes:
+      label: Model
+      options:
+        - Haiku
+        - Sonnet
+        - Opus
+        - Not sure

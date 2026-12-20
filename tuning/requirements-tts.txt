@@ -1,0 +1,3 @@
+# For tuning/tts_roundtrip.py only. The skill itself needs nothing installed.
+faster-whisper==1.2.1
+numpy

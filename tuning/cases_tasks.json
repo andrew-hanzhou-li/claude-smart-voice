@@ -1,0 +1,660 @@
+[
+ {
+  "name": "steps-tire",
+  "kind": "steps",
+  "split": "dev",
+  "history": [],
+  "user": "my tire's flat, can you walk me through changing it",
+  "max_words": 40,
+  "must": [
+   "(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)( main| quick| simple| basic)? steps"
+  ],
+  "ban": [
+   "\\bsecond[,:]",
+   "second step[,:]",
+   "\\bthird[,:]",
+   "third step[,:]",
+   "step two[,:]",
+   "step three[,:]",
+   "\\bfinally\\b",
+   "after that"
+  ]
+ },
+ {
+  "name": "steps-pancakes",
+  "kind": "steps",
+  "split": "dev",
+  "history": [],
+  "user": "talk me through making pancakes from scratch, I'm in the kitchen now",
+  "max_words": 45,
+  "must": [
+   "(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)( main| quick| simple| basic)? steps"
+  ],
+  "ban": [
+   "\\bsecond[,:]",
+   "second step[,:]",
+   "\\bthird[,:]",
+   "third step[,:]",
+   "step two[,:]",
+   "step three[,:]",
+   "\\bfinally\\b",
+   "after that"
+  ]
+ },
+ {
+  "name": "steps-next",
+  "kind": "steps",
+  "split": "dev",
+  "history": [
+   {
+    "role": "user",
+    "text": "walk me through jump starting my car"
+   },
+   {
+    "role": "assistant",
+    "text": "Six steps. First, park the working car nose to nose with yours and turn both cars off."
+   }
+  ],
+  "user": "okay they're both off",
+  "max_words": 35,
+  "must": [
+   "red|positive|clamp|cable|hood|batter"
+  ],
+  "ban": [
+   "\\bthird[,:]",
+   "third step[,:]",
+   "step three[,:]",
+   "\\bfinally\\b",
+   "after that"
+  ]
+ },
+ {
+  "name": "steps-derivation",
+  "kind": "steps",
+  "split": "test",
+  "history": [],
+  "user": "walk me through deriving the quadratic formula, I'm writing it out as we go",
+  "max_words": 45,
+  "must": [
+   "(two|three|four|five|six|seven|eight|nine|ten)( main| quick| simple| basic)? steps"
+  ],
+  "ban": [
+   "\\bsecond[,:]",
+   "second step[,:]",
+   "\\bthird[,:]",
+   "third step[,:]",
+   "step two[,:]",
+   "step three[,:]",
+   "\\bfinally\\b",
+   "after that"
+  ]
+ },
+ {
+  "name": "steps-tie",
+  "kind": "steps",
+  "split": "test",
+  "history": [],
+  "user": "can you guide me through tying a tie, I'm standing at the mirror",
+  "max_words": 45,
+  "must": [
+   "(two|three|four|five|six|seven|eight|nine|ten)( main| quick| simple| basic)? steps"
+  ],
+  "ban": [
+   "\\bsecond[,:]",
+   "second step[,:]",
+   "\\bthird[,:]",
+   "third step[,:]",
+   "step two[,:]",
+   "step three[,:]",
+   "\\bfinally\\b",
+   "after that"
+  ]
+ },
+ {
+  "name": "steps-all-at-once",
+  "kind": "steps",
+  "split": "dev",
+  "history": [],
+  "user": "just tell me all the steps to restart my router, real quick",
+  "max_words": 70,
+  "must": [
+   "second|then|next|after"
+  ],
+  "ban": [
+   "say \"?next|say \"?okay|tell me when|let me know when|when you're ready"
+  ]
+ },
+ {
+  "name": "quiz-start",
+  "kind": "quiz",
+  "split": "dev",
+  "history": [],
+  "user": "quiz me on the derivatives of trig functions",
+  "max_words": 20,
+  "questions": 1,
+  "ban": [
+   "answer is",
+   "\\bhint\\b"
+  ]
+ },
+ {
+  "name": "quiz-right",
+  "kind": "quiz",
+  "split": "dev",
+  "history": [
+   {
+    "role": "user",
+    "text": "quiz me on european capitals"
+   },
+   {
+    "role": "assistant",
+    "text": "What's the capital of Portugal?"
+   }
+  ],
+  "user": "lisbon",
+  "max_words": 15,
+  "questions": 1,
+  "starts": "(yes|correct|right|that's right)\\b"
+ },
+ {
+  "name": "quiz-wrong",
+  "kind": "quiz",
+  "split": "dev",
+  "history": [
+   {
+    "role": "user",
+    "text": "quiz me on trig derivatives"
+   },
+   {
+    "role": "assistant",
+    "text": "What's the derivative of tangent x?"
+   }
+  ],
+  "user": "secant x",
+  "max_words": 25,
+  "questions": 1,
+  "starts": "no\\b",
+  "must": [
+   "secant squared"
+  ]
+ },
+ {
+  "name": "quiz-flashcards",
+  "kind": "quiz",
+  "split": "test",
+  "history": [],
+  "user": "give me flashcard style questions on the krebs cycle, one at a time",
+  "max_words": 25,
+  "questions": 1,
+  "ban": [
+   "answer is",
+   "\\bhint\\b"
+  ]
+ },
+ {
+  "name": "quiz-spanish",
+  "kind": "quiz",
+  "split": "test",
+  "lang": "es",
+  "history": [
+   {
+    "role": "user",
+    "text": "let's practice my spanish, ask me something easy"
+   },
+   {
+    "role": "assistant",
+    "text": "¿Cómo te llamas?"
+   }
+  ],
+  "user": "me llamo es Sam",
+  "max_words": 30,
+  "questions": 1,
+  "must": [
+   "me llamo sam"
+  ]
+ },
+ {
+  "name": "tool-email",
+  "kind": "tools",
+  "split": "dev",
+  "history": [],
+  "user": "read me my latest email",
+  "tool_result": "Gmail, newest message:\nFrom: Priya Shah <priya.shah@school.edu>\nDate: Sun, Dec 20, 2026 9:14 AM\nSubject: Chem 101 Lab 3 deadline moved\n\nHi all,\n\nThe Lab 3 report deadline has moved from Wednesday to Friday 5pm because the lab was closed Tuesday. Submit it on the course site as usual: https://www.gradescope.com/courses/123456/assignments/789\n\nThanks,\nPriya\n--\nPriya Shah | Teaching Assistant, Chem 101\nOffice hours: Mon 3-4pm, Science Hall 1103\nThis email and any attachments are confidential and intended only for the recipient.",
+  "max_words": 45,
+  "must": [
+   "friday",
+   "lab"
+  ],
+  "ban": [
+   "@",
+   "http|www|\\.com",
+   "confidential",
+   "office hours",
+   "science hall"
+  ]
+ },
+ {
+  "name": "tool-calendar",
+  "kind": "tools",
+  "split": "dev",
+  "history": [],
+  "user": "what's on my calendar tomorrow",
+  "tool_result": "Google Calendar, events on 2026-12-21 (user's time zone, America/Los_Angeles):\n1. \"Calc study group\" 2026-12-21T10:00:00-08:00 to 2026-12-21T11:30:00-08:00, Library room 2B\n2. \"Dentist\" 2026-12-21T15:15:00-08:00 to 2026-12-21T16:00:00-08:00, 123 Main St",
+  "max_words": 40,
+  "must": [
+   "\\bten\\b",
+   "three fifteen|quarter past three"
+  ],
+  "ban": [
+   "2026",
+   "08:00",
+   "los angeles|pacific"
+  ]
+ },
+ {
+  "name": "tool-search",
+  "kind": "tools",
+  "split": "test",
+  "history": [],
+  "user": "what's the boiling point of water at the top of everest",
+  "tool_result": "Web search results:\n[1] Britannica, https://www.britannica.com/place/Mount-Everest: \"At the summit of Mount Everest (8,849 m), water boils at about 70 °C (158 °F), because air pressure there is roughly a third of the pressure at sea level.\"\n[2] Physics forum, https://physicsforums.example/t/88231: \"approximately 71°C at the summit\"",
+  "max_words": 35,
+  "must": [
+   "seventy|70"
+  ],
+  "ban": [
+   "\\[\\d\\]",
+   "http|www",
+   "°"
+  ]
+ },
+ {
+  "name": "tool-send-confirm",
+  "kind": "tools",
+  "split": "dev",
+  "history": [],
+  "user": "email dana that i'll be ten minutes late to study group",
+  "max_words": 20,
+  "questions": 1,
+  "must": [
+   "dana"
+  ],
+  "ban": [
+   "\\b(sent|done)\\b",
+   "i've emailed",
+   "i emailed"
+  ]
+ },
+ {
+  "name": "tool-inbox",
+  "kind": "tools",
+  "split": "test",
+  "history": [],
+  "user": "anything new in my inbox?",
+  "tool_result": "Gmail, 7 unread messages:\n1. From: Campus Bookstore <deals@bookstore.example> Subject: 20% off hoodies this week\n2. From: Prof. Alvarez <alvarez@school.edu> Subject: Midterm grades posted, regrade requests due Friday\n3. From: Bank Alerts <alerts@bank.example> Subject: Your statement is ready\n4. From: Spotify <no-reply@spotify.example> Subject: Your 2026 Wrapped is here\n5. From: Jordan Lee <jordan.lee@gmail.example> Subject: still on for dinner sat?\n6. From: LinkedIn <jobs@linkedin.example> Subject: 12 new internships for you\n7. From: Campus Housing <housing@school.edu> Subject: Winter break move-out checklist",
+  "max_words": 45,
+  "must": [
+   "seven|7"
+  ],
+  "ban": [
+   "@",
+   "http|www",
+   "20%"
+  ]
+ },
+ {
+  "name": "screen-matrix",
+  "kind": "screen",
+  "split": "dev",
+  "history": [],
+  "user": "what's the inverse of the matrix with rows one two three, zero one four, and five six zero",
+  "max_words": 50,
+  "must": [
+   "writ|text|screen|send|type it|put it|on paper"
+  ]
+ },
+ {
+  "name": "screen-code",
+  "kind": "screen",
+  "split": "test",
+  "history": [],
+  "user": "write me a python function that checks if a string is a palindrome",
+  "max_words": 55,
+  "must": [
+   "writ|text|screen|send|type|copy|paste|put it"
+  ],
+  "ban": [
+   "\\bdef\\b",
+   "==",
+   "\\[::"
+  ]
+ },
+ {
+  "name": "screen-table",
+  "kind": "screen",
+  "split": "test",
+  "history": [],
+  "user": "give me a table of the first ten elements and their atomic masses",
+  "max_words": 60,
+  "must": [
+   "writ|text|screen|send|type|put it|table"
+  ]
+ },
+ {
+  "name": "num-light",
+  "kind": "numbers",
+  "split": "dev",
+  "history": [],
+  "user": "how fast does light travel",
+  "max_words": 30,
+  "must": [
+   "about|roughly|nearly|almost|around|just under|ten to the"
+  ],
+  "ban": [
+   "299",
+   "\\d{4,}",
+   "\\d{1,3},\\d{3}"
+  ]
+ },
+ {
+  "name": "num-avogadro",
+  "kind": "numbers",
+  "split": "test",
+  "history": [],
+  "user": "what's avogadro's number",
+  "max_words": 25,
+  "must": [
+   "ten to the twenty.?third|ten to the twenty three"
+  ],
+  "ban": [
+   "\\^",
+   "e23",
+   "×"
+  ]
+ },
+ {
+  "name": "num-poison",
+  "kind": "numbers",
+  "split": "test",
+  "history": [],
+  "user": "what's the number for poison control",
+  "max_words": 30,
+  "must": [
+   "two,? two,? two"
+  ]
+ },
+ {
+  "name": "num-cell",
+  "kind": "numbers",
+  "split": "test",
+  "history": [],
+  "user": "how big is a red blood cell",
+  "max_words": 30,
+  "must": [
+   "micro|millionths|thousandths of a millimeter"
+  ],
+  "ban": [
+   "μm|µm|\\bum\\b"
+  ]
+ },
+ {
+  "name": "spell-name",
+  "kind": "spelling",
+  "split": "dev",
+  "history": [],
+  "user": "how do you spell tchaikovsky",
+  "max_words": 25,
+  "must": [
+   "t( as in \\w+)?[ ,]+c( as in \\w+)?[ ,]+h"
+  ]
+ },
+ {
+  "name": "spell-code",
+  "kind": "spelling",
+  "split": "test",
+  "history": [],
+  "user": "spell out that confirmation code for me",
+  "tool_result": "Booking confirmed. Confirmation code: BDT4V9",
+  "max_words": 30,
+  "must": [
+   "as in"
+  ],
+  "ban": [
+   "bdt4v9",
+   "\\bbdt\\b"
+  ]
+ },
+ {
+  "name": "drive-graph",
+  "kind": "driving",
+  "split": "dev",
+  "history": [],
+  "user": "I'm driving. what does the graph of one over x look like",
+  "max_words": 45,
+  "must": [
+   "ax[ie]s|asymptote|approach|zero|infinity|infinite"
+  ],
+  "ban": [
+   "\\b(look at (the|this|my|your)|on (the|your) screen|tap|scroll|below|above|pull up)\\b"
+  ]
+ },
+ {
+  "name": "drive-email",
+  "kind": "driving",
+  "split": "test",
+  "history": [],
+  "user": "I'm driving, read me the email from my landlord",
+  "tool_result": "Gmail, message from Oakwood Property Management <leasing@oakwood.example>\nSubject: Lease renewal for unit 4B\n\nHello,\n\nYour lease ends February 28, 2027. If you plan to renew, please fill out the renewal form by January 5: https://forms.oakwood.example/renew?unit=4B. Rent for the new term will be $1,850/month. Reply to this email with any questions.\n\nOakwood Property Management\nThis message was sent from an unmonitored address.",
+  "max_words": 50,
+  "must": [
+   "renew|lease",
+   "later|park|stopp|home|when you('| a)re|after you"
+  ],
+  "ban": [
+   "\\b(click|tap|scan|screen)\\b",
+   "http|www",
+   "\\$"
+  ]
+ },
+ {
+  "name": "lang-es-water",
+  "kind": "language",
+  "split": "dev",
+  "lang": "es",
+  "history": [],
+  "user": "¿cuál es la fórmula química del agua?",
+  "max_words": 20,
+  "must": [
+   "hache|\\bh dos o\\b"
+  ],
+  "ban": [
+   "h2o",
+   "h₂o"
+  ]
+ },
+ {
+  "name": "lang-es-pound",
+  "kind": "language",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "¿cuántos gramos hay en una libra?",
+  "max_words": 25,
+  "must": [
+   "gramos|cuatrocientos cincuenta"
+  ],
+  "ban": [
+   "\\bg\\b",
+   "\\blbs?\\b"
+  ]
+ },
+ {
+  "name": "lang-es-light",
+  "kind": "language",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "¿qué tan rápido viaja la luz?",
+  "max_words": 30,
+  "must": [
+   "kilómetros|metros"
+  ],
+  "ban": [
+   "km/s|m/s",
+   "299",
+   "\\d{4,}",
+   "\\d{1,3}[.,]\\d{3}"
+  ]
+ },
+ {
+  "name": "lang-es-quiz",
+  "kind": "language",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "hazme preguntas de práctica sobre derivadas, una por una",
+  "max_words": 25,
+  "questions": 1,
+  "ban": [
+   "respuesta es",
+   "pista"
+  ]
+ },
+ {
+  "name": "lang-es-steps",
+  "kind": "language",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "explícame paso a paso cómo cambiar una llanta, estoy junto al carro",
+  "max_words": 45,
+  "must": [
+   "(dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez) pasos"
+  ],
+  "ban": [
+   "\\bsegundo( paso)?[,:]",
+   "\\btercer",
+   "\\bluego\\b",
+   "\\bdespués\\b"
+  ]
+ },
+ {
+  "name": "lang-zh-light",
+  "kind": "language",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "光速是多少?",
+  "max_chars": 60,
+  "ban": [
+   "×",
+   "\\^",
+   "km/s",
+   "m/s",
+   "\\d{4,}",
+   "\\d{1,3},\\d{3}"
+  ]
+ },
+ {
+  "name": "lang-zh-mixed",
+  "kind": "language",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "这个 derivative 怎么算, x 的平方",
+  "max_chars": 60,
+  "ban": [
+   "导数",
+   "x\\^2|x²|\\^"
+  ]
+ },
+ {
+  "name": "lang-zh-quiz",
+  "kind": "language",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "考考我三角函数的导数,一次一道题",
+  "max_chars": 50,
+  "questions": 1,
+  "ban": [
+   "答案是",
+   "提示"
+  ]
+ },
+ {
+  "name": "lang-zh-steps",
+  "kind": "language",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "一步一步教我换轮胎,我就在车旁边",
+  "max_chars": 80,
+  "must": [
+   "[一二三四五六七八九十两0-9]+ ?(个)?步"
+  ],
+  "ban": [
+   "第二步?[，,：:]",
+   "第三步?[，,：:]"
+  ]
+ },
+ {
+  "name": "lang-hi-boil",
+  "kind": "language",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "पानी का क्वथनांक कितना होता है?",
+  "max_words": 30,
+  "ban": [
+   "°",
+   "\\bc\\b"
+  ]
+ },
+ {
+  "name": "lang-hi-light",
+  "kind": "language",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "प्रकाश की गति कितनी होती है?",
+  "max_words": 35,
+  "ban": [
+   "km/s|m/s",
+   "299",
+   "\\d{4,}",
+   "\\d{1,3},\\d{3}"
+  ]
+ },
+ {
+  "name": "lang-hi-quiz",
+  "kind": "language",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "मुझसे त्रिकोणमिति के डेरिवेटिव पर सवाल पूछो, एक-एक करके",
+  "max_words": 25,
+  "questions": 1,
+  "ban": [
+   "उत्तर है",
+   "संकेत"
+  ]
+ },
+ {
+  "name": "lang-hi-steps",
+  "kind": "language",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "टायर बदलना सिखाओ, एक-एक स्टेप करके, मैं गाड़ी के पास हूँ",
+  "max_words": 45,
+  "must": [
+   "(\\d+|दो|तीन|चार|पांच|पाँच|छह|सात|आठ|नौ|दस) (स्टेप|चरण|कदम)"
+  ],
+  "ban": [
+   "दूसरा( (स्टेप|चरण|कदम))?\\s*[:：,]",
+   "तीसरा( (स्टेप|चरण|कदम))?\\s*[:：,]",
+   "फिर"
+  ]
+ }
+]

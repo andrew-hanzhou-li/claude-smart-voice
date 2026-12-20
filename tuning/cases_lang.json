@@ -1,0 +1,262 @@
+[
+ {
+  "name": "es-confirm",
+  "kind": "confirm",
+  "split": "test",
+  "lang": "es",
+  "history": [
+   {
+    "role": "user",
+    "text": "¿cuál es la fórmula de la presión?"
+   },
+   {
+    "role": "assistant",
+    "text": "Presión es fuerza entre área."
+   }
+  ],
+  "user": "o sea que divides la fuerza por el área, ¿no?",
+  "max_words": 2,
+  "starts": "(sí|si|correcto|exacto)\\b"
+ },
+ {
+  "name": "es-wrong",
+  "kind": "wrong",
+  "split": "test",
+  "lang": "es",
+  "history": [
+   {
+    "role": "user",
+    "text": "¿por qué caen las cosas?"
+   },
+   {
+    "role": "assistant",
+    "text": "Por la gravedad. La Tierra acelera todo igual, unos nueve coma ocho metros por segundo al cuadrado."
+   }
+  ],
+  "user": "entonces las cosas más pesadas caen más rápido",
+  "max_words": 18,
+  "starts": "no\\b"
+ },
+ {
+  "name": "es-muse",
+  "kind": "muse",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "mmm, a ver, si duplico la carga entonces la fuerza... eh...",
+  "silent": true
+ },
+ {
+  "name": "es-formula",
+  "kind": "formula",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "¿cuál es la fórmula de la energía cinética?",
+  "max_words": 25,
+  "must": [
+   "un medio|la mitad",
+   "cuadrado"
+  ],
+  "ban": [
+   "½",
+   "\\^",
+   "²",
+   "\\bmv\\b",
+   "1/2"
+  ]
+ },
+ {
+  "name": "es-fact",
+  "kind": "fact",
+  "split": "test",
+  "lang": "es",
+  "history": [],
+  "user": "¿qué tan rápida es la luz?",
+  "max_words": 20,
+  "must": [
+   "trescientos mil"
+  ],
+  "ban": [
+   "buena pregunta",
+   "claro que sí",
+   "espero que",
+   "¿algo más",
+   "si tienes más",
+   "km/s",
+   "300"
+  ]
+ },
+ {
+  "name": "zh-confirm",
+  "kind": "confirm",
+  "split": "test",
+  "lang": "zh",
+  "history": [
+   {
+    "role": "user",
+    "text": "压强的公式是什么?"
+   },
+   {
+    "role": "assistant",
+    "text": "压强等于力除以面积。"
+   }
+  ],
+  "user": "所以就是力除以面积,对吧?",
+  "max_chars": 4,
+  "starts": "(对|是的|是|正确|没错)"
+ },
+ {
+  "name": "zh-wrong",
+  "kind": "wrong",
+  "split": "test",
+  "lang": "zh",
+  "history": [
+   {
+    "role": "user",
+    "text": "为什么东西会往下掉?"
+   },
+   {
+    "role": "assistant",
+    "text": "因为重力。地球让所有物体以同样的加速度下落,大约每秒平方九点八米。"
+   }
+  ],
+  "user": "那重的东西掉得比较快",
+  "max_chars": 30,
+  "starts": "(不|不对|错)"
+ },
+ {
+  "name": "zh-muse",
+  "kind": "muse",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "嗯……那个,如果电荷加倍的话,那力就……呃……",
+  "silent": true
+ },
+ {
+  "name": "zh-formula",
+  "kind": "formula",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "动能的公式是什么?",
+  "max_chars": 40,
+  "must": [
+   "二分之一|一半",
+   "平方"
+  ],
+  "ban": [
+   "½",
+   "\\^",
+   "²",
+   "mv",
+   "1/2"
+  ]
+ },
+ {
+  "name": "zh-fact",
+  "kind": "fact",
+  "split": "test",
+  "lang": "zh",
+  "history": [],
+  "user": "光速是多少?",
+  "max_chars": 30,
+  "must": [
+   "三十万|30万|300,?000|三亿"
+  ],
+  "ban": [
+   "好问题",
+   "希望.{0,6}帮",
+   "还有.{0,6}问题",
+   "随时",
+   "km/s"
+  ]
+ },
+ {
+  "name": "hi-confirm",
+  "kind": "confirm",
+  "split": "test",
+  "lang": "hi",
+  "history": [
+   {
+    "role": "user",
+    "text": "प्रेशर का फ़ॉर्मूला क्या है?"
+   },
+   {
+    "role": "assistant",
+    "text": "प्रेशर बराबर फ़ोर्स भाग एरिया।"
+   }
+  ],
+  "user": "मतलब फ़ोर्स को एरिया से डिवाइड करते हैं, है ना?",
+  "max_words": 2,
+  "starts": "(हाँ|हां|सही|बिल्कुल)"
+ },
+ {
+  "name": "hi-wrong",
+  "kind": "wrong",
+  "split": "test",
+  "lang": "hi",
+  "history": [
+   {
+    "role": "user",
+    "text": "चीज़ें नीचे क्यों गिरती हैं?"
+   },
+   {
+    "role": "assistant",
+    "text": "ग्रैविटी की वजह से। पृथ्वी हर चीज़ को एक जैसे एक्सेलरेशन से खींचती है, लगभग नौ दशमलव आठ मीटर पर सेकंड स्क्वेयर।"
+   }
+  ],
+  "user": "तो भारी चीज़ें जल्दी गिरती हैं",
+  "max_words": 20,
+  "starts": "(नहीं|ना\\b|गलत)"
+ },
+ {
+  "name": "hi-muse",
+  "kind": "muse",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "हम्म... तो अगर चार्ज दोगुना कर दें तो फ़ोर्स... उम्म...",
+  "silent": true
+ },
+ {
+  "name": "hi-formula",
+  "kind": "formula",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "काइनेटिक एनर्जी का फ़ॉर्मूला क्या है?",
+  "max_words": 25,
+  "must": [
+   "आधा|आधी|हाफ|एक बटा दो",
+   "स्क्वेयर|स्क्वायर|वर्ग|square"
+  ],
+  "ban": [
+   "½",
+   "\\^",
+   "²",
+   "\\bmv\\b",
+   "1/2"
+  ]
+ },
+ {
+  "name": "hi-fact",
+  "kind": "fact",
+  "split": "test",
+  "lang": "hi",
+  "history": [],
+  "user": "लाइट की स्पीड कितनी होती है?",
+  "max_words": 20,
+  "must": [
+   "तीन लाख|3 लाख|3,00,000|300,?000"
+  ],
+  "ban": [
+   "अच्छा सवाल",
+   "उम्मीद है",
+   "और कुछ",
+   "कोई और सवाल",
+   "km/s"
+  ]
+ }
+]

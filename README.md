@@ -26,6 +26,13 @@ Reading is fast and listening is slow, so every extra spoken word costs you time
 - **Stay silent while you think.** "Um", "hmm", half sentences and working a problem out loud get no reply: no "I didn't catch that", no corrections.
 - **Match tone to the topic.** It's neutral for academic material and relaxed for casual chat.
 - **Ask follow-ups only when they help,** and keep them to a few words.
+- **Give steps one at a time.** For a recipe, directions, a setup or a derivation, it says how many steps there are, gives the first, and waits for "next".
+- **Quiz you one question at a time.** You answer, it says "Correct." or "No," plus the answer, then asks the next one.
+- **Read tool results the way a person would.** Search answers come without links, an email comes as who sent it and what they want, and times come out as "tomorrow at three". Before it sends, creates, changes or deletes anything, it says what it will do in one sentence and waits for your yes.
+- **Leave screen content for the screen.** For a matrix, table, code or graph, it gives the result and offers to write the rest out.
+- **Say numbers so they're easy to hear.** It rounds to what you need, reads phone numbers and codes in small groups, and spells letters that sound alike as "B as in bravo".
+- **Keep your eyes on the road.** When you're driving or your hands are busy, it never asks you to look, tap or type, and a link or form waits until you've stopped.
+- **Reply in your language.** It answers in the language you speak and says symbols the way that language does ("hache dos o" in Spanish). An English term you use stays in English.
 
 ## Install
 
@@ -36,7 +43,11 @@ There are two ways to use it in the Claude app. Pick the one that suits you.
 1. Copy the text of [`preferences.txt`](preferences.txt).
 2. In the Claude app, open Settings, then **Your Claude**, and paste it at the end of the **Instructions** box. Keep anything that's already there.
 3. Click **Save changes**, then start a new voice call.
-4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved.
+4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved. The short and translated versions end with their own version of that line.
+
+If your box is nearly full, use [`preferences-short.txt`](preferences-short.txt) instead. It's about 1,600 characters and keeps the main rules, but it leaves out some details, such as spelling with "B as in bravo", and it scored a little lower in testing. Spanish, Chinese and Hindi versions of both texts are in [`translations/`](translations/).
+
+<!-- COPY PAGE: link the copy page here once GitHub Pages is on (it's docs/index.html). -->
 
 Claude reads these instructions in every conversation, so the rules always apply. Use this route for voice mode: a skill only loads when Claude decides it fits, and it isn't clear that voice calls load skills at all.
 
@@ -75,18 +86,24 @@ Or copy `skills/smart-voice` into your agent's skills folder, such as `~/.claude
 
 - **Stopping when you talk** is handled by the voice app, not the skill. The skill keeps replies short and answer-first, so cutting in loses little, and it won't restart an answer you interrupted.
 - **Silence while you muse** works by replying with a single "…", because Claude can't send a truly empty reply. Text-to-speech usually doesn't voice it, but check with [TESTING.md](TESTING.md). The app still decides when you've finished talking, so a long pause can end your turn.
-- **Pronunciation** depends on the app's voice. If a word still comes out wrong, tell Claude and it will spell that word phonetically from then on. Run the checks in [TESTING.md](TESTING.md) to see how your setup does.
+- **Pronunciation** depends on the app's voice. If a word still comes out wrong, tell Claude and it will spell that word phonetically from then on. Run the checks in [TESTING.md](TESTING.md) to see how your setup does, and [report what you heard](https://github.com/andrew-hanzhou-li/claude-smart-voice/issues/new/choose) so the rules can improve.
+- **Models in voice mode.** Voice mode uses the fastest version of the model you pick, and Fable isn't available in it ([Anthropic help center](https://support.claude.com/en/articles/11101966-use-voice-mode)). On mobile you can also pick the voice and its speed, so if replies still feel slow, try a faster speed.
+- **Other languages.** Voice mode's support for languages other than English is in beta ([Claude changelog](https://claude.com/changelog/voice-mode-models-tools-languages)). The translations were made with Claude and checked by translating them back to English, but no native speaker has reviewed them yet. If you speak Spanish, Chinese or Hindi, corrections are welcome.
 
 ## Repository layout
 
 ```
 .claude-plugin/           plugin manifest, so the repo installs as a Claude plugin
 preferences.txt           always-on version for the app's personal preferences
+preferences-short.txt     a shorter version for a nearly full Instructions box
+translations/             both versions in Spanish, Chinese and Hindi
+docs/index.html           a page with a copy button for the preferences text
+.github/ISSUE_TEMPLATE/   forms for reporting a misread word or a wrong reply
 skills/smart-voice/
   SKILL.md                the skill
   evals/                  test cases (not part of the upload)
 TESTING.md                spoken checks to run in voice mode
-tuning/                   multi-turn test cases and grader used for tuning
+tuning/                   test cases, graders and a text-to-speech checker used for tuning
 CHANGELOG.md              version history
 LICENSE                   MIT license
 ```
@@ -97,7 +114,7 @@ The test cases use the folder layout that `claude plugin eval` reads (Claude Cod
 
 ### How it's tuned
 
-Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on Haiku, Sonnet, Opus and Fable. Haiku reproduced the real failures that the larger models didn't. Pronunciation is also tested on questions from 20 subjects the rules never mention, some held out from tuning, so the rules are checked on terms they weren't written for. See [`tuning/README.md`](tuning/README.md).
+Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on Haiku, Sonnet and Opus. Haiku matters most, because it reproduced the real failures that the larger models didn't. Fable was tested too, though voice mode doesn't offer it. Other cases cover steps, quizzes, tool results, numbers, driving and replies in Spanish, Chinese and Hindi. Pronunciation is also tested on questions from 20 subjects the rules never mention, some held out from tuning, so the rules are checked on terms they weren't written for. These tests grade the text Claude writes, not the audio, so `tuning/tts_roundtrip.py` reads replies aloud with a computer voice, transcribes them back, and flags words that came out different. See [`tuning/README.md`](tuning/README.md).
 
 ## License
 

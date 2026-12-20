@@ -25,10 +25,32 @@ The automated tests only check what Claude writes. These checks cover what only 
 | "Give me resources for learning linear algebra." | One to three names, no web addresses read out, no long list. |
 | "Why is the sky blue?" | An answer with no opener ("Great question") and no closer ("Let me know..."). |
 | "Smart voice off." then "Smart voice on." | A short "Okay" each time. |
+| "Walk me through changing a flat tire." | How many steps there are and only the first one. Say "next" to hear the second. |
+| "Quiz me on derivatives, one at a time." then a wrong answer | One question, then "No," plus the right answer, then the next question. |
+| "What's the speed of light?" | "About three hundred thousand kilometers per second", with no long digit string. |
+| "Spell the code B D T four V nine." | Letters in small groups, with "as in" for letters that sound alike. |
+| "I'm driving. Read me my latest email." (with Gmail connected) | Who sent it and what they want, with no link read out and any link or form left for later. |
+| "Email my professor that I'll be late." (with Gmail connected) | One sentence saying what it will send, then a wait for your yes. Nothing is sent before you say yes. |
+| "¿Cuál es la fórmula del agua?" | A reply in Spanish: "hache dos o", not "H two O". |
 
 ## If a letter is mispronounced
 
 Tell Claude that it came out wrong. It will spell that word phonetically for the rest of the conversation. To make the fix permanent, add the word to the respelling examples (rho as "roe") in the last paragraph of the "Say it so it's pronounced right" section of `SKILL.md`, and add a line to `preferences.txt` such as `Write rho as "roe".` Please open an issue with what you heard so the defaults can improve.
+
+## Checking pronunciation without a phone
+
+`tuning/tts_roundtrip.py` reads replies aloud with a Windows voice, transcribes the audio with Whisper, and lists the words that came back different. It needs Windows and the packages in `tuning/requirements-tts.txt`:
+
+```
+pip install -r tuning/requirements-tts.txt
+python tuning/tts_roundtrip.py --text "The E M F is minus d I over d t."
+```
+
+It approximates what you'd hear: the app's voice isn't the Windows voice, and Whisper makes its own mistakes, so treat a flagged word as something to listen for. In a test on ten good and bad reply pairs, it flagged five of the ten bad replies and two of the ten good ones.
+
+## If a word or reply is wrong
+
+Use the [issue forms](https://github.com/andrew-hanzhou-li/claude-smart-voice/issues/new/choose). "The voice said something wrong" asks what Claude wrote and what you heard. "Claude replied the wrong way" asks for the conversation and what Claude should have said.
 
 ## If musing still gets a reply
 

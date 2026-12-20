@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Voice: copy the preferences</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #111; background: #fff; max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; line-height: 1.5; }
+  h1 { font-size: 1.6rem; margin-bottom: 4px; }
+  .lead { margin-top: 0; color: #333; }
+  fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 16px 0; padding: 8px 12px 12px; }
+  legend { font-weight: 600; padding: 0 4px; }
+  label { margin-right: 16px; white-space: nowrap; }
+  button { font: inherit; font-weight: 600; padding: 10px 18px; border: 1px solid #111; border-radius: 6px; background: #111; color: #fff; cursor: pointer; }
+  button:focus-visible { outline: 3px solid #4a7dff; outline-offset: 2px; }
+  #status { margin-left: 12px; }
+  pre { white-space: pre-wrap; word-wrap: break-word; background: #f6f6f6; border: 1px solid #ddd; border-radius: 6px; padding: 12px; font-size: 0.9rem; max-height: 360px; overflow-y: auto; }
+  ol li { margin-bottom: 6px; }
+  .check { border-left: 4px solid #111; padding: 4px 12px; background: #f6f6f6; }
+  .small { font-size: 0.9rem; color: #444; }
+</style>
+</head>
+<body>
+<h1>Smart Voice</h1>
+<p class="lead">Makes Claude's voice mode brief and easy to follow by ear: short answers, one-word replies when you check your understanding, silence while you think, and terms written so the voice says them right.</p>
+
+<fieldset>
+  <legend>Version</legend>
+  <label><input type="radio" name="variant" value="full" checked> Full</label>
+  <label><input type="radio" name="variant" value="short"> Short (if you already have long instructions)</label>
+</fieldset>
+
+<fieldset>
+  <legend>Language</legend>
+  <label><input type="radio" name="lang" value="en" checked> English</label>
+  <label><input type="radio" name="lang" value="es"> Español</label>
+  <label><input type="radio" name="lang" value="zh"> 中文</label>
+  <label><input type="radio" name="lang" value="hi"> हिन्दी</label>
+</fieldset>
+
+<p><button id="copy" type="button">Copy the text</button><span id="status" role="status" aria-live="polite"></span></p>
+
+<ol>
+  <li>Click <strong>Copy the text</strong>.</li>
+  <li>In the Claude app, open Settings, then <strong>Your Claude</strong>, and paste it at the end of the <strong>Instructions</strong> box. Keep anything that's already there.</li>
+  <li>Click <strong>Save changes</strong>, then start a new voice call.</li>
+  <li>Reopen the box and scroll to the end. The last line should be:
+    <p class="check" id="lastline">Loading...</p>
+    If it's there, the whole text saved.</li>
+</ol>
+
+<p class="small" id="count"></p>
+<pre id="text" aria-label="Preferences text">Loading...</pre>
+
+<p class="small">Source, the skill version and test results: <a href="https://github.com/andrew-hanzhou-li/claude-smart-voice">github.com/andrew-hanzhou-li/claude-smart-voice</a>. Found a word the voice says wrong? <a href="https://github.com/andrew-hanzhou-li/claude-smart-voice/issues/new/choose">Report it</a>.</p>
+
+<script>
+// The text comes straight from the repo's main branch, so this page never goes stale.
+const RAW = "https://raw.githubusercontent.com/andrew-hanzhou-li/claude-smart-voice/main/";
+const FILES = {
+  full: { en: "preferences.txt", es: "translations/preferences.es.txt", zh: "translations/preferences.zh.txt", hi: "translations/preferences.hi.txt" },
+  short: { en: "preferences-short.txt", es: "translations/preferences-short.es.txt", zh: "translations/preferences-short.zh.txt", hi: "translations/preferences-short.hi.txt" }
+};
+const textEl = document.getElementById("text");
+const lastEl = document.getElementById("lastline");
+const countEl = document.getElementById("count");
+const statusEl = document.getElementById("status");
+let current = "";
+
+function choice(name) {
+  return document.querySelector('input[name="' + name + '"]:checked').value;
+}
+
+async function load() {
+  const path = FILES[choice("variant")][choice("lang")];
+  textEl.textContent = "Loading...";
+  lastEl.textContent = "Loading...";
+  countEl.textContent = "";
+  statusEl.textContent = "";
+  try {
+    const res = await fetch(RAW + path);
+    if (!res.ok) throw new Error(res.status);
+    current = (await res.text()).replace(/\r\n/g, "\n");
+    textEl.textContent = current;
+    const lines = current.trim().split("\n");
+    lastEl.textContent = lines[lines.length - 1];
+    countEl.textContent = current.length.toLocaleString() + " characters";
+  } catch (e) {
+    current = "";
+    textEl.textContent = "Couldn't load the text. Open it on GitHub instead: " + RAW + path;
+    lastEl.textContent = "";
+  }
+}
+
+document.getElementById("copy").addEventListener("click", async () => {
+  if (!current) return;
+  try {
+    await navigator.clipboard.writeText(current);
+    statusEl.textContent = "Copied.";
+  } catch (e) {
+    // Fallback for browsers that block the clipboard API: select the text.
+    const range = document.createRange();
+    range.selectNodeContents(textEl);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    statusEl.textContent = "Press Ctrl+C (or Cmd+C) to copy the selected text.";
+  }
+});
+document.querySelectorAll("input[type=radio]").forEach(el => el.addEventListener("change", load));
+load();
+</script>
+</body>
+</html>

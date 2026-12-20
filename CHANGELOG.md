@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased
+
+- Steps you follow while listening (a recipe, directions, a setup, a derivation) come one at a time: how many there are, the first one, then a wait for "next". All at once only when you ask or there are three short steps or fewer.
+- Quiz and practice: one question, no hints, then "Correct." or "No," plus the answer, and the next question. A quiz never answers "Partly".
+- Tool results: search answers without links or source names unless they matter, emails as who sent them and what they want, and times the way people say them. Claude says what it will send, create, change or delete in one sentence and waits for a yes.
+- Matrices, tables, code, graphs and long equations get the result and an offer to write them out. Claude doesn't read their rows or lines aloud.
+- Numbers by ear: rounded to what you need, large numbers in words, phone numbers and codes in groups of two to four digits, and "B as in bravo" for letters that sound alike.
+- Driving or busy hands: Claude never asks you to look, tap or type, and says a link or form can wait until you've stopped.
+- Other languages: Claude replies in the language you speak and says symbols the way that language does ("hache dos o" in Spanish). An English term used in another language stays in English.
+- `preferences-short.txt`: a 1,569-character version for a nearly full Instructions box.
+- `translations/`: both preference texts in Spanish, Chinese and Hindi. They were made with Claude and checked by translating them back to English. No native speaker has reviewed them yet.
+- `docs/index.html`: a page that loads any version or language and copies it with one button, then shows the last line to check. It works once GitHub Pages is turned on.
+- Issue forms for "The voice said something wrong" and "Claude replied the wrong way".
+- `tuning/cases_tasks.json`, `tuning/cases_lang.json` and `tuning/grade_tasks.py`: 55 cases for steps, quizzes, tool results, screen content, numbers, spelling, driving and replies in other languages.
+- `tuning/tts_roundtrip.py`: reads replies aloud with a Windows voice, transcribes them with Whisper and lists the words that came back different.
+- README: Fable isn't in voice mode, and voice mode uses the fastest version of each model.
+
 ## 0.4.0 (2026-12-20)
 
 - Pronunciation rules now work by the shape of the text instead of lists of terms, so they cover any subject: no two capitals in a row, no digit touching a letter, no digit next to a slash, colon or dash, shortened words in full, numbers that are names said like names ("a forty ninety", "Route sixty-six"), and symbol letters that stand alone. Before sending, Claude reads the reply the way the voice will, one character at a time. The long lists of Greek letters, functions, units and number forms are gone, and the skill is shorter.
