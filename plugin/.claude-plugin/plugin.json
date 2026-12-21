@@ -1,13 +1,13 @@
 {
   "name": "smart-voice",
   "version": "0.5.0",
-  "description": "Makes Claude's spoken replies brief and easy to listen to: one-word confirmations, no filler, correct pronunciation of terms in any subject, and silence while you think out loud.",
+  "description": "Makes Claude better to listen to: one-word confirmations, clearer math and terms, steps one at a time, and quiet while you think. For voice calls in the Claude app, paste the text from the homepage into your Instructions. For chats you have read aloud, use this plugin and say 'activate smart voice' to start.",
   "author": {
     "name": "andrew-hanzhou-li",
     "url": "https://github.com/andrew-hanzhou-li"
   },
-  "homepage": "https://github.com/andrew-hanzhou-li/claude-smart-voice",
+  "homepage": "https://andrew-hanzhou-li.github.io/claude-smart-voice/",
   "repository": "https://github.com/andrew-hanzhou-li/claude-smart-voice",
   "license": "MIT",
-  "keywords": ["voice", "voice-mode", "text-to-speech", "studying", "accessibility"]
+  "keywords": ["voice", "text-to-speech", "studying", "accessibility"]
 }
