@@ -3,6 +3,7 @@
   "owner": {
     "name": "andrew-hanzhou-li"
   },
+  "description": "Smart Voice: brief, clearly pronounced replies for people who listen to Claude.",
   "plugins": [
     {
       "name": "smart-voice",

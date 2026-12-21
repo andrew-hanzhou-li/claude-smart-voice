@@ -7,6 +7,8 @@
 - You can turn Smart Voice off and on with a phrase in your own language in every translation ("desactiva smart voice", 「关闭语音规则」), because speech recognition set to another language may not catch "smart voice off".
 - Spanish, Chinese and Hindi (full texts): "off" now brings back full replies instead of one-word answers, the same as in English.
 - README and copy page: how to set the language in voice mode.
+- README: in Claude Code, say "activate smart voice" at the start of each conversation, because the skill doesn't load by itself there.
+- An icon and a marketplace description, for the plugin directory.
 - `tuning/cases_lang_more.json`: 82 cases for the new languages, the new "off" phrases, and eight languages that only have the English text. `grade_tasks.py` now also checks that French, German, Italian, Japanese, Korean and Portuguese replies are in the right language.
 
 ## 0.5.0 (2026-12-20)
