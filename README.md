@@ -43,7 +43,7 @@ There are two ways to use it in the Claude app. Pick the one that suits you.
 1. Copy the text of [`preferences.txt`](preferences.txt).
 2. In the Claude app, open Settings, then **Your Claude**, and paste it at the end of the **Instructions** box. Keep anything that's already there.
 3. Click **Save changes**, then start a new voice call.
-4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved. A 6,179-character version fit on December 20, 2026, and the current text is 6,479 characters. The short and translated versions end with their own version of that line.
+4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved. The full 6,479-character text fit on December 20, 2026. The short and translated versions end with their own version of that line.
 
 If your box is nearly full, use [`preferences-short.txt`](preferences-short.txt) instead. It's about 1,700 characters and keeps the main rules, but it leaves out some details, such as spelling with "B as in bravo", and it scored a little lower in testing. Spanish, Chinese and Hindi versions of both texts are in [`translations/`](translations/).
 
@@ -58,7 +58,7 @@ Claude reads these instructions in every conversation, voice calls included. In 
 3. Open [claude.ai/plugins](https://claude.ai/plugins), or **Plugins** in the app's sidebar. Click **Add**, then **Upload plugin**, and choose the file.
 4. If your sidebar says **Customize** instead, open [Customize, Skills](https://claude.ai/customize/skills), click **+**, then **Create skill**, then **Upload a skill**.
 
-If the upload refuses the `.skill` file, rename it to end in `.zip`. These steps follow Anthropic's [help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude), which only mentions ZIP files.
+If the upload refuses the `.skill` file, use `smart-voice.zip` from the same release. It has the same contents. These steps follow Anthropic's [help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude), which only mentions ZIP files.
 
 The skill loads in a text chat when you type "activate smart voice" or "smart voice on". Type "smart voice off" to stop it. It didn't load in a voice call when we tested it, so use Option A for those. You can use both options at once.
 

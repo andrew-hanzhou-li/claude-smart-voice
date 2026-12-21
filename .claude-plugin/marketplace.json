@@ -7,7 +7,7 @@
     {
       "name": "smart-voice",
       "source": "./",
-      "description": "Makes Claude's voice mode brief and easy to listen to."
+      "description": "Makes Claude's spoken replies brief and easy to listen to."
     }
   ]
 }

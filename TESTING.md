@@ -64,6 +64,14 @@ Result so far, from one account on December 20, 2026, with Opus 5.5 on a compute
 | Text chat, "canary test" | Yes | Yes |
 | Voice call, "canary test" said twice | No | Yes, both times |
 
+The on and off rules were also checked in real voice calls that day, with the full preferences text:
+
+| Call | Reply to "So the period is one over the frequency, right?" |
+|---|---|
+| New call | "Correct", and nothing else |
+| New call, after saying "smart voice off" | A full explanation |
+| Another new call after that one | One word again, so "off" didn't carry over |
+
 So the preferences text works in voice calls and the skill didn't load there. Anthropic can change this at any time. If you get a different result, please open an issue with the model and the app you used.
 
 ## Checking pronunciation without a phone
