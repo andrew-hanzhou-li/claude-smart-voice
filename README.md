@@ -1,6 +1,6 @@
 # Smart Voice
 
-A Claude skill that makes voice conversations faster to listen to. It was built for studying out loud and works for everyday chat too.
+Instructions that make Claude's voice conversations faster to listen to. They come as text for your preferences and as a skill. Smart Voice was built for studying out loud and works for everyday chat too.
 
 <!-- DEMO: put the before-and-after clip here once it's recorded (see launch/demo-script.md). -->
 
@@ -38,7 +38,7 @@ Reading is fast and listening is slow, so every extra spoken word costs you time
 
 There are two ways to use it in the Claude app. Pick the one that suits you.
 
-### Option A: preferences (recommended for voice mode)
+### Option A: preferences (use this for voice mode)
 
 1. Copy the text of [`preferences.txt`](preferences.txt).
 2. In the Claude app, open Settings, then **Your Claude**, and paste it at the end of the **Instructions** box. Keep anything that's already there.
@@ -49,9 +49,9 @@ If your box is nearly full, use [`preferences-short.txt`](preferences-short.txt)
 
 <!-- COPY PAGE: link the copy page here once GitHub Pages is on (it's docs/index.html). -->
 
-Claude reads these instructions in every conversation, so the rules always apply. Use this route for voice mode: a skill only loads when Claude decides it fits, and it isn't clear that voice calls load skills at all.
+Claude reads these instructions in every conversation, voice calls included. In a December 20, 2026 test in the Claude app, a voice call followed a test line in the Instructions box but didn't load a test skill, even after the phrase that triggers it. The same skill loaded in a text chat. You can repeat the test with the steps in [TESTING.md](TESTING.md#does-voice-mode-load-skills-and-preferences).
 
-### Option B: as a skill
+### Option B: as a skill (text chats, not voice mode)
 
 1. Download `smart-voice.skill` from the [latest release](https://github.com/andrew-hanzhou-li/claude-smart-voice/releases/latest).
 2. Turn on **Create and edit files** under Settings, Capabilities. Older versions of the app call it "Code execution and file creation". Without it, skills are hidden or greyed out.
@@ -60,7 +60,7 @@ Claude reads these instructions in every conversation, so the rules always apply
 
 If the upload refuses the `.skill` file, rename it to end in `.zip`. These steps follow Anthropic's [help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude), which only mentions ZIP files.
 
-The skill loads in voice conversations, and when you say "activate smart voice" or "smart voice on". Say "smart voice off" to stop it. You can use both options at once.
+The skill loads in a text chat when you type "activate smart voice" or "smart voice on". Type "smart voice off" to stop it. It didn't load in a voice call when we tested it, so use Option A for those. You can use both options at once.
 
 ### Claude Code and other agents
 
@@ -81,9 +81,8 @@ Or copy `skills/smart-voice` into your agent's skills folder, such as `~/.claude
 
 ## Turning it on and off
 
-- **Always on:** use Option A.
-- **On demand:** with Option B, say "activate smart voice", "smart voice on", "voice mode" or "I'm driving".
-- **Off:** say "smart voice off".
+- **Always on, voice calls included:** use Option A. To turn it off, remove the text from the Instructions box.
+- **On demand, in text chats:** with Option B, type "activate smart voice", "smart voice on", "voice mode" or "I'm driving". Type "smart voice off" to stop.
 - **One-time exceptions:** "read me the whole list", "explain in detail" or "spell out the link" get exactly that.
 
 ## Limits

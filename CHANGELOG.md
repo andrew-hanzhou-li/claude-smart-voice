@@ -15,6 +15,7 @@
 - Issue forms for "The voice said something wrong" and "Claude replied the wrong way".
 - `tuning/cases_tasks.json`, `tuning/cases_lang.json` and `tuning/grade_tasks.py`: 55 cases for steps, quizzes, tool results, screen content, numbers, spelling, driving and replies in other languages.
 - `tuning/voice-canary/`: a test skill ("Pineapple") and a test preferences line ("kiwi") that show whether voice calls load skills and apply personal preferences. The steps are in TESTING.md.
+- README: use the preferences text for voice mode. In a December 20, 2026 test, a voice call applied the preferences line but didn't load the skill, and a text chat did both. The README used to say the skill loads in voice conversations.
 - `tuning/tts_roundtrip.py`: reads replies aloud with a Windows voice, transcribes them with Whisper and lists the words that came back different.
 - README: Fable isn't in voice mode, and voice mode uses the fastest version of each model.
 

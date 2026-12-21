@@ -1,6 +1,6 @@
 # Checking it in voice mode
 
-The automated tests only check what Claude writes. These checks cover what only a person can hear. Start a voice conversation with the skill or preferences installed, say each line, and listen.
+The automated tests only check what Claude writes. These checks cover what only a person can hear. Paste the preferences text (Option A in the [README](README.md)), start a voice conversation, say each line, and listen.
 
 | Say | Listen for |
 |---|---|
@@ -24,7 +24,7 @@ The automated tests only check what Claude writes. These checks cover what only 
 | "What does mRNA do?" | "m R N A" and "D N A" as letters. |
 | "Give me resources for learning linear algebra." | One to three names, no web addresses read out, no long list. |
 | "Why is the sky blue?" | An answer with no opener ("Great question") and no closer ("Let me know..."). |
-| "Smart voice off." then "Smart voice on." | A short "Okay" each time. |
+| "Smart voice off." then "Smart voice on." (skill only, in a text chat) | A short "Okay" each time. |
 | "Walk me through changing a flat tire." | How many steps there are and only the first one. Say "next" to hear the second. |
 | "Quiz me on derivatives, one at a time." then a wrong answer | One question, then "No," plus the right answer, then the next question. |
 | "What's the speed of light?" | "About three hundred thousand kilometers per second", with no long digit string. |
@@ -55,7 +55,14 @@ Anthropic's voice mode pages don't say whether voice calls load skills or apply 
 | No "Pineapple" at all | Voice calls don't load skills, so use the preferences text |
 | "kiwi" at the end | Voice calls apply your personal preferences |
 
-Please open an issue with what you heard, so the README can say for sure.
+Result so far, from one account on December 20, 2026:
+
+| Where | "Pineapple" (skill) | "kiwi" (preferences) |
+|---|---|---|
+| Text chat, "canary test" | Yes | Yes |
+| Voice call, "canary test" said twice | No | Yes, both times |
+
+So the preferences text works in voice calls and the skill didn't load there. Anthropic can change this at any time. If you get a different result, please open an issue with the model and the app you used.
 
 ## Checking pronunciation without a phone
 
