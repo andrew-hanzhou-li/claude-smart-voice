@@ -10,9 +10,10 @@
   .lead { margin-top: 0; color: #333; }
   fieldset { border: 1px solid #ccc; border-radius: 6px; margin: 16px 0; padding: 8px 12px 12px; }
   legend { font-weight: 600; padding: 0 4px; }
-  label { margin-right: 16px; white-space: nowrap; }
+  label { margin-right: 16px; }
+  select { font: inherit; padding: 6px 8px; border: 1px solid #888; border-radius: 6px; background: #fff; color: #111; }
   button { font: inherit; font-weight: 600; padding: 10px 18px; border: 1px solid #111; border-radius: 6px; background: #111; color: #fff; cursor: pointer; }
-  button:focus-visible { outline: 3px solid #4a7dff; outline-offset: 2px; }
+  button:focus-visible, select:focus-visible { outline: 3px solid #4a7dff; outline-offset: 2px; }
   #status { margin-left: 12px; }
   pre { white-space: pre-wrap; word-wrap: break-word; background: #f6f6f6; border: 1px solid #ddd; border-radius: 6px; padding: 12px; font-size: 0.9rem; max-height: 360px; overflow-y: auto; }
   ol li { margin-bottom: 6px; }
@@ -31,11 +32,20 @@
 </fieldset>
 
 <fieldset>
-  <legend>Language</legend>
-  <label><input type="radio" name="lang" value="en" checked> English</label>
-  <label><input type="radio" name="lang" value="es"> Español</label>
-  <label><input type="radio" name="lang" value="zh"> 中文</label>
-  <label><input type="radio" name="lang" value="hi"> हिन्दी</label>
+  <legend><label for="lang">Language</label></legend>
+  <select id="lang">
+    <option value="en">English</option>
+    <option value="zh">中文（普通话）</option>
+    <option value="de">Deutsch</option>
+    <option value="es">Español</option>
+    <option value="fr">Français</option>
+    <option value="hi">हिन्दी</option>
+    <option value="it">Italiano</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+    <option value="pt">Português (Brasil)</option>
+  </select>
+  <p class="small">Not listed? Use English. It tells Claude to answer in whatever language you speak.</p>
 </fieldset>
 
 <p><button id="copy" type="button">Copy the text</button><span id="status" role="status" aria-live="polite"></span></p>
@@ -43,10 +53,12 @@
 <ol>
   <li>Click <strong>Copy the text</strong>.</li>
   <li>In the Claude app, open Settings, then <strong>Your Claude</strong>, and paste it at the end of the <strong>Instructions</strong> box. Keep anything that's already there.</li>
-  <li>Click <strong>Save changes</strong>, then start a new voice call.</li>
+  <li>Click <strong>Save changes</strong>.</li>
   <li>Reopen the box and scroll to the end. The last line should be:
     <p class="check" id="lastline">Loading...</p>
-    If it's there, the whole text saved.</li>
+    If it's there, the whole text saved. If it's cut off, use the Short version.</li>
+  <li>If you don't speak English in voice calls, set the voice language. On a computer: Settings, <strong>Capabilities</strong>, Voice, <strong>Spoken language</strong>. On a phone: Settings, <strong>Voice and dictation</strong>, <strong>Language</strong>.</li>
+  <li>Start a new voice call. Say "smart voice off" to get normal replies for the rest of that call.</li>
 </ol>
 
 <p class="small" id="count"></p>
@@ -57,22 +69,28 @@
 <script>
 // The text comes straight from the repo's main branch, so this page never goes stale.
 const RAW = "https://raw.githubusercontent.com/andrew-hanzhou-li/claude-smart-voice/main/";
-const FILES = {
-  full: { en: "preferences.txt", es: "translations/preferences.es.txt", zh: "translations/preferences.zh.txt", hi: "translations/preferences.hi.txt" },
-  short: { en: "preferences-short.txt", es: "translations/preferences-short.es.txt", zh: "translations/preferences-short.zh.txt", hi: "translations/preferences-short.hi.txt" }
-};
+const langEl = document.getElementById("lang");
 const textEl = document.getElementById("text");
 const lastEl = document.getElementById("lastline");
 const countEl = document.getElementById("count");
 const statusEl = document.getElementById("status");
 let current = "";
 
-function choice(name) {
-  return document.querySelector('input[name="' + name + '"]:checked').value;
+function filePath() {
+  const variant = document.querySelector('input[name="variant"]:checked').value;
+  const name = variant === "short" ? "preferences-short" : "preferences";
+  return langEl.value === "en" ? name + ".txt" : "translations/" + name + "." + langEl.value + ".txt";
+}
+
+// Start with the language in the link (?lang=zh) or the browser's language, if there's a text for it.
+function pickLanguage() {
+  const wanted = new URLSearchParams(location.search).get("lang") || navigator.language || "en";
+  const code = wanted.slice(0, 2).toLowerCase();
+  if ([...langEl.options].some(o => o.value === code)) langEl.value = code;
 }
 
 async function load() {
-  const path = FILES[choice("variant")][choice("lang")];
+  const path = filePath();
   textEl.textContent = "Loading...";
   lastEl.textContent = "Loading...";
   countEl.textContent = "";
@@ -107,7 +125,8 @@ document.getElementById("copy").addEventListener("click", async () => {
     statusEl.textContent = "Press Ctrl+C (or Cmd+C) to copy the selected text.";
   }
 });
-document.querySelectorAll("input[type=radio]").forEach(el => el.addEventListener("change", load));
+document.querySelectorAll("input[type=radio], select").forEach(el => el.addEventListener("change", load));
+pickLanguage();
 load();
 </script>
 </body>

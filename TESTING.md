@@ -1,6 +1,6 @@
 # Checking it in voice mode
 
-The automated tests only check what Claude writes. These checks cover what only a person can hear. Paste the preferences text (Option A in the [README](README.md)), start a voice conversation, say each line, and listen.
+The automated tests only check what Claude writes. These checks cover what only a person can hear. Paste the preferences text (Option A in the [README](README.md)), start a voice conversation, say each line, and listen. To test another language, first set it as the spoken language in the app's voice settings, and paste the text in that language.
 
 | Say | Listen for |
 |---|---|

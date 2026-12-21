@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Six more languages for both preference texts: French, German, Italian, Japanese, Korean and Portuguese (Brazil). They were made with Claude, and a separate Claude model checked them against the English. No native speaker has reviewed them yet.
+- The [copy page](https://andrew-hanzhou-li.github.io/claude-smart-voice/) is live. It starts in your browser's language if there's a text for it, and a link such as `?lang=zh` opens one language.
+- You can turn Smart Voice off and on with a phrase in your own language in every translation ("desactiva smart voice", 「关闭语音规则」), because speech recognition set to another language may not catch "smart voice off".
+- Spanish, Chinese and Hindi (full texts): "off" now brings back full replies instead of one-word answers, the same as in English.
+- README and copy page: how to set the language in voice mode.
+- `tuning/cases_lang_more.json`: 82 cases for the new languages, the new "off" phrases, and eight languages that only have the English text. `grade_tasks.py` now also checks that French, German, Italian, Japanese, Korean and Portuguese replies are in the right language.
+
 ## 0.5.0 (2026-12-20)
 
 - Steps you follow while listening (a recipe, directions, a setup, a derivation) come one at a time: how many there are, the first one, then a wait for "next". All at once only when you ask or there are three short steps or fewer.

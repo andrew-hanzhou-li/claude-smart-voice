@@ -7,12 +7,12 @@
 #   questions               exact number of question marks
 #   starts                  regex the reply must start with
 #   must / ban              regexes that must / must not match the lowercased reply
-#   lang                    "es", "zh" or "hi"; English if missing
+#   lang                    a language code such as "es", "zh" or "fr"; English if missing
 #   min_words / min_chars   shortest reply that counts, to show the brief rules are off
 #   rules_off               true after "smart voice off": only the checks listed in the case apply
 #   silent                  true when the right reply is a lone "…" (the user is thinking aloud)
-# English and Spanish replies also get the shape checks from grade_speakable.py.
-# Chinese and Hindi only get their bans, because how the app's voice reads Latin
+# English, Spanish, French, German, Portuguese and Italian replies also get the shape checks
+# from grade_speakable.py. Chinese, Hindi, Japanese, Korean and the other languages only get their bans, because how the app's voice reads Latin
 # letters and digits in those languages has to be checked by listening.
 #
 # Usage: python grade_tasks.py <dir of run files> [-v] [-names a,b,c] [-cases file.json]
@@ -29,6 +29,26 @@ CASES = sys.argv[sys.argv.index("-cases") + 1].split(",") if "-cases" in sys.arg
 cases = {}
 for f in CASES:
     cases.update({c["name"]: c for c in json.load(open(os.path.join(HERE, f), encoding="utf8"))})
+
+# How to tell that a reply is in the right language. For Chinese, Hindi, Japanese and Korean, look
+# at the script. For the Latin-script ones, count each language's common words: the reply's own
+# language must have at least as many as any other.
+SCRIPT = {"zh": ("Chinese", r"[一-鿿]"), "hi": ("Hindi", r"[ऀ-ॿ]"), "ja": ("Japanese", r"[ぁ-んァ-ヶ]"), "ko": ("Korean", r"[가-힣]")}
+LATIN = {"fr": "French", "de": "German", "pt": "Portuguese", "it": "Italian"}
+COMMON = {
+    "en": "the is are and of yes right without that this it you to when first",
+    "es": "el la los las es son y de del que un una por con en no sí exacto correcto cuando primero",
+    "fr": "le la les est sont et de du des que un une par pour avec non oui exact correct quand dans à l d",
+    "de": "der die das den ist sind und von mit ein eine nein ja richtig nicht zu im wenn auf",
+    "pt": "o a os as é são e de do da que um uma por com em não sim certo correto quando no na",
+    "it": "il lo la gli i è sono e di del della che un una per con no sì esatto giusto quando l d",
+}
+
+def common_words(text, lang):
+    words = re.findall(r"[^\W\d_]+", text)
+    # A lone capital is a symbol ("H deux O"), not the Portuguese word "o".
+    words = [w.lower() for w in words if not (len(w) == 1 and w.isupper())]
+    return sum(w in COMMON[lang].split() for w in words)
 
 def word_count(text, lang):
     if lang == "hi":
@@ -67,10 +87,15 @@ def checks(name, r):
         # "¿" and "¡" are ordinary Spanish punctuation, and "sin" is the Spanish
         # word for "without", not the sine abbreviation the shape check looks for.
         out += shape_checks(re.sub(r"\bsin\b", "", text.replace("¿", "").replace("¡", ""), flags=re.I))
-    elif lang == "zh":
-        c("replies in Chinese", re.search(r"[一-鿿]", text))
-    elif lang == "hi":
-        c("replies in Hindi", re.search(r"[ऀ-ॿ]", text))
+    elif lang in LATIN:
+        # French and German quotation marks and no-break spaces are ordinary punctuation there,
+        # and "cos'" is Italian for "what", not the cosine abbreviation.
+        plain = re.sub("[«»„‚\u00a0\u202f]", " ", text)
+        out += shape_checks(re.sub(r"\bcos'", "", plain, flags=re.I))
+        c(f"replies in {LATIN[lang]}", common_words(text, lang) == max(common_words(text, x) for x in COMMON))
+    elif lang in SCRIPT:
+        language, script = SCRIPT[lang]
+        c(f"replies in {language}", re.search(script, text))
     if lang == "es":
         # A Spanish marker, or at least no English: a one-word "Correcto." is Spanish too.
         spanish = re.search(r"[áéíóúñ¿¡]|\b(es|el|la|los|las|de|del|que|por|una?|son|hay|sin|con|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|cien|mil)\b", low)
