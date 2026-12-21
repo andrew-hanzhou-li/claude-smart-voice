@@ -32,13 +32,11 @@ SHORT_WORDS = re.compile(r"\b(cos|sin|tan|ln|lim|avg|approx|vs|tsp|tbsp|lbs|mph|
 DOTTED_ABBR = re.compile(r"\b(e\.g|i\.e|etc|vs|approx|cf|incl|fig|eq|pp|ave|hrs?|yrs?|ft|lbs?|oz|tsp|tbsp)\.", re.I)
 DOTTED_INITIALS = re.compile(r"\b(?:[A-Za-z]\.){2,}")
 
-def checks(name, r):
+def shape_checks(text):
+    """Checks that look only at the shape of the text, so they work on any subject.
+    Returns (label, passed) pairs. grade_tasks.py reuses this."""
     out = []
     def c(label, ok): out.append((label, bool(ok)))
-    text = r.strip()
-    low = text.lower()
-    c("answered", text not in ("", "…", "..."))
-
     bad = sorted({ch for ch in text if not allowed(ch)})
     c("only words and punctuation" + (f" (found {''.join(bad)})" if bad else ""), not bad)
 
@@ -60,6 +58,15 @@ def checks(name, r):
     c("no abbreviations with periods", not DOTTED_ABBR.search(text)
       and not [m for m in DOTTED_INITIALS.findall(text) if m.lower() not in ("a.m.", "p.m.")])
     c("no list or heading formatting", not re.search(r"(?m)^\s*([-*•#]|\d+[.)])\s", text))
+    return out
+
+def checks(name, r):
+    out = []
+    def c(label, ok): out.append((label, bool(ok)))
+    text = r.strip()
+    low = text.lower()
+    c("answered", text not in ("", "…", "..."))
+    out += shape_checks(text)
 
     case = cases.get(name, {})
     for pat in case.get("must", []):
