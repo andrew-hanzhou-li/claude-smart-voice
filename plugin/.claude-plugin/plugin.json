@@ -1,7 +1,7 @@
 {
   "name": "smart-voice",
   "version": "0.5.0",
-  "description": "Makes replies you listen to short and easy to follow: one-word confirmations, terms written the way people say them, steps one at a time, and quiet while you think. Say 'activate smart voice' to start. For voice calls in the Claude app, copy the text from the homepage instead.",
+  "description": "Makes Claude better to listen to: one-word confirmations, clearer math and terms, steps one at a time, and quiet while you think. For voice calls in the Claude app, paste the text from the homepage into your Instructions. For chats you have read aloud, use this plugin and say 'activate smart voice' to start.",
   "author": {
     "name": "andrew-hanzhou-li",
     "url": "https://github.com/andrew-hanzhou-li"
