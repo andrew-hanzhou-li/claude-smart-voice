@@ -73,6 +73,8 @@ In Claude Code, add the repo as a plugin marketplace and install from it:
 /plugin install smart-voice@smart-voice
 ```
 
+Then say "activate smart voice" or run `/smart-voice:smart-voice` at the start of each conversation. Claude Code doesn't load the skill by itself: in a December 20, 2026 test it loaded in 6 of 6 conversations that opened with "activate smart voice" and in 0 of 6 that didn't. We haven't tested it in Claude Code's voice calls yet.
+
 For other agents, use the skills tool:
 
 ```
