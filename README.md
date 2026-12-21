@@ -54,7 +54,11 @@ Claude reads these instructions in every conversation, so the rules always apply
 ### Option B: as a skill
 
 1. Download `smart-voice.skill` from the [latest release](https://github.com/andrew-hanzhou-li/claude-smart-voice/releases/latest).
-2. In the Claude app, open **Plugins** in the sidebar, click **Add**, and upload the file. Skills need "Create and edit files" turned on under Settings, Capabilities.
+2. Turn on **Create and edit files** under Settings, Capabilities. Older versions of the app call it "Code execution and file creation". Without it, skills are hidden or greyed out.
+3. Open [claude.ai/plugins](https://claude.ai/plugins), or **Plugins** in the app's sidebar. Click **Add**, then **Upload plugin**, and choose the file.
+4. If your sidebar says **Customize** instead, open [Customize, Skills](https://claude.ai/customize/skills), click **+**, then **Create skill**, then **Upload a skill**.
+
+If the upload refuses the `.skill` file, rename it to end in `.zip`. These steps follow Anthropic's [help page](https://support.claude.com/en/articles/12512180-use-skills-in-claude), which only mentions ZIP files.
 
 The skill loads in voice conversations, and when you say "activate smart voice" or "smart voice on". Say "smart voice off" to stop it. You can use both options at once.
 

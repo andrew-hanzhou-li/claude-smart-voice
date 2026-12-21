@@ -41,7 +41,7 @@ Tell Claude that it came out wrong. It will spell that word phonetically for the
 
 Anthropic's voice mode pages don't say whether voice calls load skills or apply your personal preferences. A canary answers it: a test skill and a test line with one harmless, easy-to-hear effect. The skill makes Claude start each reply with "Pineapple". The preferences line makes it end each reply with "kiwi".
 
-1. Zip `tuning/voice-canary` into `voice-canary.skill` (the folder inside the zip must be `voice-canary/SKILL.md`), or take it from a release. In the Claude app, open **Plugins**, click **Add** and upload it.
+1. Zip `tuning/voice-canary` into `voice-canary.skill` (the folder inside the zip must be `voice-canary/SKILL.md`), or take it from a release. Upload it the same way as Smart Voice (Option B in the [README](README.md)).
 2. Add the line in `tuning/voice-canary/preferences-canary.txt` to the end of Settings, **Your Claude**, **Instructions**, and save.
 3. Check that both are installed. In a new text chat, type "canary test". The reply should start with "Pineapple" and end with "kiwi". If "Pineapple" is missing, the skill isn't installed or skills are turned off, so fix that first.
 4. Start a new voice call and ask something ordinary, such as "What's the capital of France?"
