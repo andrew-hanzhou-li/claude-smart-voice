@@ -102,7 +102,8 @@ Or copy `skills/smart-voice` into your agent's skills folder, such as `~/.claude
 ## Repository layout
 
 ```
-.claude-plugin/           plugin manifest, so the repo installs as a Claude plugin
+.claude-plugin/           marketplace file, so Claude Code can install the plugin from this repo
+plugin/                   the plugin people install: a copy of the skill, its manifest and icon
 preferences.txt           always-on version for the app's personal preferences
 preferences-short.txt     a shorter version for a nearly full Instructions box
 translations/             both versions in nine other languages
@@ -117,7 +118,7 @@ CHANGELOG.md              version history
 LICENSE                   MIT license
 ```
 
-The plugin itself is only `SKILL.md`: instructions for Claude. It runs no code and sends no data anywhere. The Python files in `tuning/` are grading scripts for development, and nothing in the plugin calls them.
+The plugin itself is only `SKILL.md`: instructions for Claude. Edit `skills/smart-voice/SKILL.md`, then run `python tuning/build_plugin.py` to copy it into `plugin/`. It runs no code and sends no data anywhere. The Python files in `tuning/` are grading scripts for development, and nothing in the plugin calls them.
 
 The test cases use the folder layout that `claude plugin eval` reads (Claude Code 2.1.269 or later), so you can rerun them from `skills/smart-voice` with `claude plugin eval .`
 

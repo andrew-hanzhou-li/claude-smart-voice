@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "smart-voice",
-      "source": "./",
+      "source": "./plugin",
       "description": "Makes Claude's spoken replies brief and easy to listen to."
     }
   ]
