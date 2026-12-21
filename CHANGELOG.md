@@ -9,11 +9,12 @@
 - Numbers by ear: rounded to what you need, large numbers in words, phone numbers and codes in groups of two to four digits, and "B as in bravo" for letters that sound alike.
 - Driving or busy hands: Claude never asks you to look, tap or type, and says a link or form can wait until you've stopped.
 - Other languages: Claude replies in the language you speak and says symbols the way that language does ("hache dos o" in Spanish). An English term used in another language stays in English.
-- `preferences-short.txt`: a 1,569-character version for a nearly full Instructions box.
+- "Smart voice off" now works from the preferences text too, not only the skill. Smart Voice is on at the start of every conversation, and "off" lasts for that conversation only, until you say "smart voice on". Claude is told not to save "off" to memory. All nine texts have the rule.
+- `preferences-short.txt`: a 1,725-character version for a nearly full Instructions box.
 - `translations/`: both preference texts in Spanish, Chinese and Hindi. They were made with Claude and checked by translating them back to English. No native speaker has reviewed them yet.
 - `docs/index.html`: a page that loads any version or language and copies it with one button, then shows the last line to check. It works once GitHub Pages is turned on.
 - Issue forms for "The voice said something wrong" and "Claude replied the wrong way".
-- `tuning/cases_tasks.json`, `tuning/cases_lang.json` and `tuning/grade_tasks.py`: 55 cases for steps, quizzes, tool results, screen content, numbers, spelling, driving and replies in other languages.
+- `tuning/cases_tasks.json`, `tuning/cases_lang.json`, `tuning/cases_switch.json` and `tuning/grade_tasks.py`: 74 cases for steps, quizzes, tool results, screen content, numbers, spelling, driving, replies in other languages, and turning Smart Voice off and on.
 - `tuning/voice-canary/`: a test skill ("Pineapple") and a test preferences line ("kiwi") that show whether voice calls load skills and apply personal preferences. The steps are in TESTING.md.
 - README: use the preferences text for voice mode. In a December 20, 2026 test, a voice call applied the preferences line but didn't load the skill, and a text chat did both. The README used to say the skill loads in voice conversations.
 - `tuning/tts_roundtrip.py`: reads replies aloud with a Windows voice, transcribes them with Whisper and lists the words that came back different.

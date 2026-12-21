@@ -43,9 +43,9 @@ There are two ways to use it in the Claude app. Pick the one that suits you.
 1. Copy the text of [`preferences.txt`](preferences.txt).
 2. In the Claude app, open Settings, then **Your Claude**, and paste it at the end of the **Instructions** box. Keep anything that's already there.
 3. Click **Save changes**, then start a new voice call.
-4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved. The short and translated versions end with their own version of that line.
+4. Reopen the box and scroll to the end. The last line should be "If I ask for detail, give it." Anthropic doesn't publish a length limit for this box, so this is the way to confirm the whole text saved. A 6,179-character version fit on December 20, 2026, and the current text is 6,479 characters. The short and translated versions end with their own version of that line.
 
-If your box is nearly full, use [`preferences-short.txt`](preferences-short.txt) instead. It's about 1,600 characters and keeps the main rules, but it leaves out some details, such as spelling with "B as in bravo", and it scored a little lower in testing. Spanish, Chinese and Hindi versions of both texts are in [`translations/`](translations/).
+If your box is nearly full, use [`preferences-short.txt`](preferences-short.txt) instead. It's about 1,700 characters and keeps the main rules, but it leaves out some details, such as spelling with "B as in bravo", and it scored a little lower in testing. Spanish, Chinese and Hindi versions of both texts are in [`translations/`](translations/).
 
 <!-- COPY PAGE: link the copy page here once GitHub Pages is on (it's docs/index.html). -->
 
@@ -81,7 +81,9 @@ Or copy `skills/smart-voice` into your agent's skills folder, such as `~/.claude
 
 ## Turning it on and off
 
-- **Always on, voice calls included:** use Option A. To turn it off, remove the text from the Instructions box.
+- **On by default:** with Option A, every new voice conversation starts with Smart Voice on.
+- **Off for one conversation:** say "smart voice off". Claude goes back to its normal, longer replies, and the pronunciation rules stop too. It stays off until you say "smart voice on" or start a new conversation, which starts with it on again.
+- **Off for good:** remove the text from the Instructions box.
 - **On demand, in text chats:** with Option B, type "activate smart voice", "smart voice on", "voice mode" or "I'm driving". Type "smart voice off" to stop.
 - **One-time exceptions:** "read me the whole list", "explain in detail" or "spell out the link" get exactly that.
 
@@ -117,7 +119,7 @@ The test cases use the folder layout that `claude plugin eval` reads (Claude Cod
 
 ### How it's tuned
 
-Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on Haiku, Sonnet and Opus. Haiku matters most, because it reproduced the real failures that the larger models didn't. Fable was tested too, though voice mode doesn't offer it. Other cases cover steps, quizzes, tool results, numbers, driving and replies in Spanish, Chinese and Hindi. Pronunciation is also tested on questions from 20 subjects the rules never mention, some held out from tuning, so the rules are checked on terms they weren't written for. These tests grade the text Claude writes, not the audio, so `tuning/tts_roundtrip.py` reads replies aloud with a computer voice, transcribes them back, and flags words that came out different. See [`tuning/README.md`](tuning/README.md).
+Each change starts from a real failure in voice mode, turned into a test case. Every case runs several times without instructions, with `preferences.txt`, and with the skill, on Haiku, Sonnet and Opus. Haiku matters most, because it reproduced the real failures that the larger models didn't. Fable was tested too, though voice mode doesn't offer it. Other cases cover steps, quizzes, tool results, numbers, driving, turning Smart Voice off and on, and replies in Spanish, Chinese and Hindi. Pronunciation is also tested on questions from 20 subjects the rules never mention, some held out from tuning, so the rules are checked on terms they weren't written for. These tests grade the text Claude writes, not the audio, so `tuning/tts_roundtrip.py` reads replies aloud with a computer voice, transcribes them back, and flags words that came out different. See [`tuning/README.md`](tuning/README.md).
 
 ## License
 

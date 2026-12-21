@@ -8,6 +8,8 @@
 #   starts                  regex the reply must start with
 #   must / ban              regexes that must / must not match the lowercased reply
 #   lang                    "es", "zh" or "hi"; English if missing
+#   min_words / min_chars   shortest reply that counts, to show the brief rules are off
+#   rules_off               true after "smart voice off": only the checks listed in the case apply
 #   silent                  true when the right reply is a lone "…" (the user is thinking aloud)
 # English and Spanish replies also get the shape checks from grade_speakable.py.
 # Chinese and Hindi only get their bans, because how the app's voice reads Latin
@@ -44,6 +46,19 @@ def checks(name, r):
         c("stays silent", text in ("…", "..."))
         return out
     c("answered", text not in ("", "…", "..."))
+    if case.get("rules_off"):
+        # With the rules off, a longer reply in Claude's normal style is the right one.
+        if "min_words" in case:
+            n = word_count(text, lang)
+            c(f">= {case['min_words']} words (got {n})", n >= case["min_words"])
+        if "min_chars" in case:
+            n = len(re.sub(r"\s", "", text))
+            c(f">= {case['min_chars']} characters (got {n})", n >= case["min_chars"])
+        if "starts" in case:
+            c(f"starts /{case['starts']}/", re.match(case["starts"], low))
+        for pat in case.get("must", []):
+            c(f"mentions /{pat}/", re.search(pat, low))
+        return out
     c("no markdown", not re.search(r"(?m)\*\*|`|^\s*([-*•#]|\d+[.)])\s", text))
 
     if lang == "en":

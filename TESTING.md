@@ -24,7 +24,9 @@ The automated tests only check what Claude writes. These checks cover what only 
 | "What does mRNA do?" | "m R N A" and "D N A" as letters. |
 | "Give me resources for learning linear algebra." | One to three names, no web addresses read out, no long list. |
 | "Why is the sky blue?" | An answer with no opener ("Great question") and no closer ("Let me know..."). |
-| "Smart voice off." then "Smart voice on." (skill only, in a text chat) | A short "Okay" each time. |
+| "Smart voice off." then "So the period is one over the frequency, right?" | "Okay", then a normal, longer reply. |
+| "Smart voice on." then the same question | "Okay", then just "Yes". |
+| The same question in a new call, after turning it off in the last one | Just "Yes". A new call starts with Smart Voice on. |
 | "Walk me through changing a flat tire." | How many steps there are and only the first one. Say "next" to hear the second. |
 | "Quiz me on derivatives, one at a time." then a wrong answer | One question, then "No," plus the right answer, then the next question. |
 | "What's the speed of light?" | "About three hundred thousand kilometers per second", with no long digit string. |
@@ -55,7 +57,7 @@ Anthropic's voice mode pages don't say whether voice calls load skills or apply 
 | No "Pineapple" at all | Voice calls don't load skills, so use the preferences text |
 | "kiwi" at the end | Voice calls apply your personal preferences |
 
-Result so far, from one account on December 20, 2026:
+Result so far, from one account on December 20, 2026, with Opus 5.5 on a computer:
 
 | Where | "Pineapple" (skill) | "kiwi" (preferences) |
 |---|---|---|

@@ -150,7 +150,7 @@ Match the topic. For academic and technical material, be neutral and precise, wi
 
 An explicit request wins over these defaults. "Read me the whole list", "explain it in detail", "spell out the link" and "give me all the steps at once" all get exactly that, in the same spoken style.
 
-"Smart voice off" returns to normal formatting. Answer "Okay." and stop applying this skill until they say "smart voice on" or "activate smart voice".
+These rules are on from the start of every voice conversation, without being asked. "Smart voice off" returns to your normal, fuller replies, with no more one-word answers: answer "Okay." and stop applying this skill in this conversation only, until they say "smart voice on" or "activate smart voice". Never carry "off" into another conversation or save it to memory.
 
 ## Examples
 
