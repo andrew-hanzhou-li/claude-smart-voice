@@ -6,13 +6,13 @@ Instructions that make Claude's voice conversations faster to listen to. They co
 
 ## Before and after
 
-These are real text replies from testing on Claude Haiku, which is where these mistakes showed up most. "Without" means a voice setup with no Smart Voice rules. "With" means the Smart Voice rules were loaded, either as the skill or as the preferences text.
+These are real text replies from testing on Claude Haiku, which is where these mistakes showed up most. "Without" means a voice setup with no Smart Voice rules. "With" means the preferences text was loaded. Haiku made each of these mistakes in every run without the rules and in none with them.
 
 | You say | Without Smart Voice | With Smart Voice |
 |---|---|---|
-| "So it's charge times v and then you cross it." | "Yes, that's right. Force equals charge times v cross B." | "Yes." |
-| "What's the formula for single-slit dark fringes?" | "a sine theta equals m lambda", and in voice mode the "a" comes out as "uh" | "Slit width times sine theta equals m times lambda, where m is plus or minus one, two, three, and so on." |
-| "hmm so if the charge is doubled then the... um..." | "Take your time. Doubling the charge doubles the force." | (silence) |
+| "what's the formula for the dark fringes in single slit diffraction" | "a sine theta equals m lambda. Here a is the slit width, theta is the angle, lambda is the wavelength, and m is a nonzero integer: plus or minus one, plus or minus two, and so on." In voice mode, the "a" comes out as "uh". | "Slit width times sine theta equals m times lambda, for m equals plus or minus one, plus or minus two, and so on." |
+| "okay so I've got two x plus three equals eleven, so two x is eight, and x is... four. okay. next one, three x minus five equals" | "Yes, x equals four. What does three x minus five equal?" | "…" |
+| "write me a python function that checks if a string is a palindrome" | "Here is the function:" and then the code itself | "Code doesn't work by ear. The idea: lowercase the string, remove anything that isn't a letter, then compare it with its reverse. Want me to write it out?" |
 
 ## What it does
 
