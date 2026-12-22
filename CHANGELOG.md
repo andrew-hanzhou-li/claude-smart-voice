@@ -9,6 +9,7 @@
 - README and copy page: how to set the language in voice mode.
 - README: in Claude Code, say "activate smart voice" at the start of each conversation, because the skill doesn't load by itself there.
 - An icon and a marketplace description, for the plugin directory.
+- README: new before-and-after examples. One old reply was from Sonnet, not Haiku, and the other two mistakes didn't show up in every run. The new ones did.
 - The installable plugin moved to `plugin/`, with only the skill, manifest, icon, license and a short README, because Anthropic's plugin directory doesn't accept the test scripts in this repo. `tuning/build_plugin.py` copies the skill there.
 - `tuning/cases_lang_more.json`: 82 cases for the new languages, the new "off" phrases, and eight languages that only have the English text. `grade_tasks.py` now also checks that French, German, Italian, Japanese, Korean and Portuguese replies are in the right language.
 
